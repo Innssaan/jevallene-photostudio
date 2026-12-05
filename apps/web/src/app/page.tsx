@@ -26,7 +26,8 @@ type HomeTab = "photobox" | "studio" | "galeri" | "doomsday";
 
 const DOOMSDAY_UNLOCK_MS = Date.parse("2026-12-16T00:00:00+07:00");
 
-function formatDoomsdayCountdown(nowMs: number, locale: string): string {
+function formatDoomsdayCountdown(nowMs: number | null, locale: string): string {
+  if (nowMs === null) return locale === "id" ? "16 Des 2026" : "Dec 16, 2026";
   const diff = Math.max(0, DOOMSDAY_UNLOCK_MS - nowMs);
   if (diff <= 0) return locale === "id" ? "SUDAH TERBUKA!" : "NOW OPEN!";
   const totalSec = Math.floor(diff / 1000);
@@ -51,9 +52,10 @@ export default function HomePage() {
   const [guestName, setGuestName] = useState("");
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
+    setNowMs(Date.now());
     const id = setInterval(() => setNowMs(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
