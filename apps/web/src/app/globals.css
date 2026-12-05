@@ -692,3 +692,24 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* Touch devices: finger-sized controls (fixed-width icon buttons keep their shape) */
+@media (pointer: coarse) {
+  main button:where(:not([class*="w-"], [class*="h-"])),
+  main select {
+    min-height: 40px;
+  }
+  /* iOS Safari zooms the page when a focused field is under 16px */
+  input:not([type="range"], [type="checkbox"], [type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Readable floor for labels; decorative frame previews (div/span) are left alone */
+main :is(p, button, label, a).text-\[8px\],
+main :is(p, button, label, a).text-\[9px\],
+main :is(p, button, label, a).text-\[10px\] {
+  font-size: 11px;
+}

@@ -1840,7 +1840,7 @@ function EditorContent() {
       )}
 
       {savedNotice && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#D2F159] text-[#111827] text-xs font-bold ps-sticky-btn">
+        <div className="fixed bottom-24 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#D2F159] text-[#111827] text-xs font-bold ps-sticky-btn">
           <Check className="w-4 h-4 shrink-0" />
           <span>
             {locale === "id" ? "Disimpan ke Galeri & Linimasa!" : "Saved to Gallery & Timeline!"}

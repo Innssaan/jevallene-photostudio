@@ -85,14 +85,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/50"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Fixed 240px Sidebar */}
+      {/* Menu drawer: full list, opened from the header on every screen size */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-60 transition-transform duration-300 ease-out bg-brand-surface border-r border-brand-border flex flex-col px-3.5 py-4 overflow-y-auto overflow-x-hidden ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        className={`fixed inset-y-0 left-0 z-50 w-60 transition-[transform,visibility] duration-300 ease-out bg-brand-surface border-r border-brand-border flex flex-col px-3.5 py-4 overflow-y-auto overflow-x-hidden ${sidebarOpen ? "translate-x-0" : "-translate-x-full invisible"
           }`}
       >
         {/* Brand Row */}
@@ -143,7 +143,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             aria-label="Close menu"
             onClick={() => setSidebarOpen(false)}
-            className="ml-auto lg:hidden w-8 h-8 rounded-full flex items-center justify-center text-brand-textMuted hover:bg-brand-surfaceMuted hover:text-brand-text transition-colors"
+            className="ml-auto w-8 h-8 rounded-full flex items-center justify-center text-brand-textMuted hover:bg-brand-surfaceMuted hover:text-brand-text transition-colors"
           >
             <X className="w-[18px] h-[18px]" strokeWidth={2.5} />
           </button>
@@ -327,7 +327,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Column */}
-      <div className="lg:pl-60 min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col">
         {/* Sticky Top Bar (solid surface so scrolled content never bleeds through) */}
         <header
           className={`sticky top-0 z-40 bg-brand-bg border-b border-brand-border pt-[env(safe-area-inset-top)] ${
@@ -397,10 +397,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     type="button"
                     aria-label="Open menu"
                     onClick={() => setSidebarOpen(true)}
-                    className="lg:hidden w-10 h-10 rounded-full bg-brand-surface flex items-center justify-center text-brand-text hover:bg-brand-surfaceMuted ps-sticky-btn shrink-0"
+                    className="w-10 h-10 rounded-full bg-brand-surface flex items-center justify-center text-brand-text hover:bg-brand-surfaceMuted ps-sticky-btn shrink-0"
                   >
                     <Menu className="w-5 h-5" strokeWidth={2.25} />
                   </button>
+                  <Link href="/" className="hidden sm:inline text-sm font-extrabold tracking-tight text-brand-text truncate">
+                    Jevallene PhotoStudio
+                  </Link>
                   {pathname !== "/" && (
                     <button
                       type="button"
@@ -526,26 +529,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           className={`ps-page-enter max-w-6xl w-full mx-auto flex-1 overflow-x-clip ${
             isNativeApp
               ? "px-3 pt-3 pb-24"
-              : "px-4 sm:px-6 lg:px-8 pt-6 pb-20 lg:pb-16"
+              : "px-4 sm:px-6 lg:px-8 pt-6 pb-28"
           }`}
         >
           {children}
         </main>
 
-        {/* Mobile App Floating Pill Bottom Navbar + Center Quick Action (in .apk) */}
-        {isNativeApp && <MobileAppNav locale={locale} />}
+        {/* Floating oval navbar, all screen sizes */}
+        <MobileAppNav locale={locale} />
 
-        {/* Mobile & Tablet Floating Quick Photobooth Camera Button (Web Home only) */}
-        {!isNativeApp && pathname === "/" && (
-          <Link
-            href="/photobox"
-            aria-label={locale === "id" ? "Buka Kamera Photobooth" : "Open Photobooth Camera"}
-            className="lg:hidden fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 h-11 px-4 rounded-full bg-[#D2F159] text-[#111827] text-xs font-extrabold ps-sticky-btn"
-          >
-            <Camera className="w-4 h-4 shrink-0" strokeWidth={2.4} />
-            <span>{locale === "id" ? "Quick Photobooth" : "Quick Photobooth"}</span>
-          </Link>
-        )}
       </div>
 
       <AuthModal

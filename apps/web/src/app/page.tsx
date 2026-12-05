@@ -508,51 +508,54 @@ export default function HomePage() {
         </form>
       </section>
 
-      {/* Studio & Fitur Quick Menu (Topmost) */}
-      <section aria-label="Quick menu" className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-[15px] font-bold text-brand-text">
-            {locale === "id" ? "Studio & Fitur" : "Studio & Tools"}
-          </h2>
+      {/* Hero hook: headline, two actions, tappable example frames */}
+      <section aria-label="Mulai" className="rounded-3xl p-5 sm:p-7 bg-gradient-to-br from-[#D2F159] via-[#8BE6B2] to-[#38D1BF] text-[#111827] ps-sticky-card">
+        <p className="text-[11px] font-extrabold tracking-[0.18em] uppercase opacity-70">
+          {locale === "id" ? "Pilih frame favoritmu" : "Pick your favorite frame"}
+        </p>
+        <h2 className="mt-1.5 text-[22px] sm:text-[28px] font-black leading-tight tracking-tight">
+          {locale === "id" ? "Jepret. Pilih frame. Bagikan." : "Snap. Pick a frame. Share."}
+        </h2>
+        <p className="mt-1.5 text-[13px] sm:text-[14px] opacity-80 max-w-md">
+          {locale === "id"
+            ? "Tanpa ribet. Langsung jadi strip foto atau GIF yang siap dikirim ke teman."
+            : "No hassle. Get a photo strip or GIF ready to send to friends."}
+        </p>
+        <div className="mt-4 flex flex-col sm:flex-row gap-2.5">
           <Link
-            href="/settings"
-            className="text-[13px] font-semibold text-[#D9621F] hover:underline"
+            href="/photobox"
+            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#111827] text-white text-[14px] font-bold ps-sticky-btn"
           >
-            {t.nav.settings}
+            <Camera className="w-4 h-4" />
+            {locale === "id" ? "Mulai Foto Sekarang" : "Start Shooting"}
+          </Link>
+          <Link
+            href="/editor?import=1"
+            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-white/70 text-[#111827] text-[14px] font-bold ps-sticky-btn"
+          >
+            <Sparkles className="w-4 h-4" />
+            {locale === "id" ? "Edit Foto Saja" : "Just Edit a Photo"}
           </Link>
         </div>
-
-        <div className="grid grid-cols-4 lg:grid-cols-8 gap-y-4 gap-x-2.5 sm:gap-x-3">
-          {quickMenu.map((item, idx) => {
-            const tiltClass = idx % 2 === 0 ? "-rotate-2" : "rotate-2";
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="group flex flex-col items-center text-center gap-2.5 active:scale-[0.96] transition-transform"
-              >
-                <div
-                  className={`w-14 h-14 rounded-2xl flex items-center justify-center ps-sticky-tile ps-scratch-surface ${tiltClass}`}
-                  style={{ backgroundColor: item.bg, color: item.fg }}
-                >
-                  {item.isCustom ? (
-                    (() => {
-                      const CustomIcon = item.icon as React.ComponentType<{ className?: string; accent?: string }>;
-                      return <CustomIcon className="w-6 h-6" accent={item.accent} />;
-                    })()
-                  ) : (
-                    (() => {
-                      const LucideIcon = item.icon as React.ComponentType<{ className?: string; strokeWidth?: number }>;
-                      return <LucideIcon className="w-6 h-6" strokeWidth={2.2} />;
-                    })()
-                  )}
-                </div>
-                <span className="text-[11px] sm:text-[12px] font-semibold text-brand-text leading-tight line-clamp-2">
-                  {item.title}
-                </span>
-              </Link>
-            );
-          })}
+        <p className="mt-5 text-[12px] font-bold">
+          {locale === "id" ? "Contoh hasilnya. Ketuk yang kamu suka:" : "Examples. Tap the one you like:"}
+        </p>
+        <div className="mt-2 grid grid-cols-4 gap-2 sm:gap-3 max-w-xl">
+          {photoboxTemplates.map((tpl, i) => (
+            <Link
+              key={tpl.id}
+              href={`/photobox?template=${encodeURIComponent(tpl.id)}`}
+              aria-label={`${locale === "id" ? "Pakai frame" : "Use frame"} ${locale === "id" ? tpl.title_id : tpl.title_en}`}
+              className={`h-36 sm:h-48 rounded-2xl bg-white/50 p-1.5 flex items-center justify-center transition-transform hover:-translate-y-1 hover:rotate-0 active:scale-95 ${i % 2 ? "rotate-2" : "-rotate-2"}`}
+            >
+              <TemplateCanvasPreview
+                document={tpl.document}
+                slotImages={getSampleSlotImages(getSlotCount(tpl.document))}
+                scale={0.2}
+                className="object-contain shadow-md"
+              />
+            </Link>
+          ))}
         </div>
       </section>
 
