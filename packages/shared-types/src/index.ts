@@ -7,3 +7,4 @@ export * from "./groovy-art.js";
 export * from "./canva-art.js";
 export * from "./doodle-art.js";
 export * from "./canva-ref-art.js";
+export * from "./doom-art.js";

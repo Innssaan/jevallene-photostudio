@@ -16,13 +16,13 @@ import {
 } from "@/components/icons/AnimatedStudioIcons";
 import { TemplateCanvasPreview } from "@/components/templates/TemplateCanvasPreview";
 import { InstallAppButton } from "@/components/layout/InstallAppButton";
-import { useAuth } from "@/lib/auth";
+import { openAuthModal, useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { useIsNativeApp } from "@/lib/native-app";
 import { getLocalProjects, type LocalProject } from "@/lib/local-store";
 import { getSampleSlotImages } from "@/lib/sample-photos";
 
-type HomeTab = "photobox" | "studio" | "galeri" | "birthday";
+type HomeTab = "photobox" | "studio" | "galeri" | "doomsday";
 
 export default function HomePage() {
   const { locale, t } = useI18n();
@@ -47,18 +47,18 @@ export default function HomePage() {
   }, []);
 
   const featuredTemplates = useMemo(
-    () => BUILTIN_TEMPLATES.filter((tpl) => tpl.is_featured && !isTemplateLocked(tpl)).slice(0, 4),
-    []
+    () => BUILTIN_TEMPLATES.filter((tpl) => tpl.is_featured && !isTemplateLocked(tpl, undefined, user?.email)).slice(0, 4),
+    [user?.email]
   );
   const photoboxTemplates = useMemo(
     () =>
       BUILTIN_TEMPLATES.filter(
-        (tpl) => !isTemplateLocked(tpl) && (tpl.category === "photobox" || Boolean(tpl.document.canvas.overlayImage))
+        (tpl) => !isTemplateLocked(tpl, undefined, user?.email) && (tpl.category === "photobox" || Boolean(tpl.document.canvas.overlayImage))
       ).slice(0, 4),
-    []
+    [user?.email]
   );
-  const innssaanBirthdayTemplates = useMemo(
-    () => BUILTIN_TEMPLATES.filter((tpl) => tpl.category === "birthday_special"),
+  const doomsdayTemplates = useMemo(
+    () => BUILTIN_TEMPLATES.filter((tpl) => tpl.id.startsWith("doom-")),
     []
   );
 
@@ -196,11 +196,11 @@ export default function HomePage() {
       activeCls: "bg-[#FF9EB5] text-[#111827] border-[#111827] shadow-[0_6px_18px_rgba(255,158,181,0.38)]",
     },
     {
-      id: "birthday",
-      label: "Innssaan Birthday",
-      shortTag: "21 Nov",
+      id: "doomsday",
+      label: "Doomsday",
+      shortTag: "16 Des",
       icon: Lock,
-      activeCls: "bg-[#FDE047] text-[#111827] border-[#111827] shadow-[0_6px_18px_rgba(250,204,21,0.42)]",
+      activeCls: "bg-[#052E16] text-[#4ADE80] border-[#22C55E] shadow-[0_6px_18px_rgba(34,197,94,0.38)]",
     },
   ];
 
@@ -343,23 +343,45 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Native App: Innssaan Birthday Special Section */}
+        {/* Native App: Avengers: Doomsday Hook & Locked Collection */}
         <section className="space-y-2.5">
-          <div className="flex items-center justify-between px-0.5">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-brand-textMuted">
-              Innssaan Birthday 🎂 (21 Nov)
+          <div className="rounded-2xl bg-gradient-to-r from-[#040D08] via-[#072216] to-[#09090B] border border-[#22C55E]/60 p-3.5 text-[#F0FDF4]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#22C55E]/20 border border-[#4ADE80]/40 text-[#86EFAC] text-[10px] font-extrabold uppercase tracking-wider">
+                <Lock className="w-2.5 h-2.5" />
+                {locale === "id" ? "Eksklusif 16 Des" : "Exclusive Dec 16"}
+              </span>
+              <Link href="/templates?q=doom" className="text-[11px] font-bold text-[#4ADE80] hover:underline">
+                {t.home.viewAll}
+              </Link>
+            </div>
+            <h2 className="text-[13px] font-extrabold mt-2 leading-snug">
+              {locale === "id"
+                ? "All hope lies in Doom. Siap abadikan momen nonton Avengers: Doomsday?"
+                : "All hope lies in Doom. Ready for Avengers: Doomsday?"}
             </h2>
-            <Link href="/templates?filter=birthday_special" className="text-xs font-bold text-brand-accent hover:underline">
+            <p className="text-[11px] text-[#BBF7D0]/80 mt-1">
+              {locale === "id"
+                ? "35 template IMAX Ticket, Post-Credits & Story — terbuka khusus 16 Desember."
+                : "35 IMAX Ticket, Post-Credits & Story templates — unlocks Dec 16."}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between px-0.5">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-brand-textMuted">
+              Avengers: Doomsday (16 Des)
+            </h3>
+            <Link href="/templates?q=doom" className="text-xs font-bold text-brand-accent hover:underline">
               {t.home.viewAll}
             </Link>
           </div>
           <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1.5">
-            {innssaanBirthdayTemplates.slice(0, 6).map((tpl) => {
-              const locked = isTemplateLocked(tpl);
+            {doomsdayTemplates.slice(0, 6).map((tpl) => {
+              const locked = isTemplateLocked(tpl, undefined, user?.email);
               return (
                 <Link
                   key={tpl.id}
-                  href={locked ? "/templates?filter=birthday_special" : `/photobox?template=${encodeURIComponent(tpl.id)}`}
+                  href={locked ? "/templates?q=doom" : `/photobox?template=${encodeURIComponent(tpl.id)}`}
                   className="group shrink-0 w-28 rounded-2xl bg-brand-surface border border-brand-border p-2 flex flex-col gap-1.5"
                 >
                   <div className="relative aspect-[3/4] rounded-xl bg-brand-surfaceMuted flex items-center justify-center p-1.5 overflow-hidden">
@@ -370,10 +392,10 @@ export default function HomePage() {
                       className={`max-h-full w-auto object-contain ${locked ? "blur-[2px] brightness-75" : ""}`}
                     />
                     {locked && (
-                      <div className="absolute inset-0 bg-black/35 flex flex-col items-center justify-center gap-1 text-center p-1">
-                        <Lock className="w-4 h-4 text-white" />
-                        <span className="px-1.5 py-0.5 rounded-full bg-black/80 text-white text-[9px] font-bold">
-                          21 Nov
+                      <div className="absolute inset-0 bg-black/45 flex flex-col items-center justify-center gap-1 text-center p-1">
+                        <Lock className="w-4 h-4 text-[#4ADE80]" />
+                        <span className="px-1.5 py-0.5 rounded-full bg-[#052E16]/90 border border-[#22C55E]/60 text-[#DCFCE7] text-[9px] font-bold">
+                          16 Des
                         </span>
                       </div>
                     )}
@@ -508,36 +530,41 @@ export default function HomePage() {
         </form>
       </section>
 
-      {/* Hero hook: headline, two actions, tappable example frames */}
-      <section aria-label="Mulai" className="rounded-3xl p-5 sm:p-7 bg-gradient-to-br from-[#FFB3D1] via-[#E3B8F0] to-[#BCA7FF] text-[#111827] ps-sticky-card">
-        <p className="text-[11px] font-extrabold tracking-[0.18em] uppercase opacity-70">
-          {locale === "id" ? "Pilih frame favoritmu" : "Pick your favorite frame"}
+      {/* Hero hook: Doomsday theme — headline, two actions, tappable example frames */}
+      <section
+        aria-label="Mulai"
+        className="rounded-3xl p-5 sm:p-7 bg-gradient-to-br from-[#030906] via-[#072617] to-[#140B09] border-2 border-[#22C55E]/70 text-[#F0FDF4] shadow-[0_14px_36px_rgba(5,46,22,0.35)] ps-sticky-card"
+      >
+        <p className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#4ADE80]">
+          {locale === "id"
+            ? "AVENGERS: DOOMSDAY EDITION // PILIH FRAME FAVORITMU"
+            : "AVENGERS: DOOMSDAY EDITION // PICK YOUR FAVORITE FRAME"}
         </p>
-        <h2 className="mt-1.5 text-[22px] sm:text-[28px] font-black leading-tight tracking-tight">
+        <h2 className="mt-1.5 text-[22px] sm:text-[28px] font-black leading-tight tracking-tight text-white drop-shadow-[0_0_16px_rgba(74,222,128,0.35)]">
           {locale === "id" ? "Jepret. Pilih frame. Bagikan." : "Snap. Pick a frame. Share."}
         </h2>
-        <p className="mt-1.5 text-[13px] sm:text-[14px] opacity-80 max-w-md">
+        <p className="mt-1.5 text-[13px] sm:text-[14px] text-[#BBF7D0]/85 max-w-md">
           {locale === "id"
-            ? "Tanpa ribet. Langsung jadi strip foto atau GIF yang siap dikirim ke teman."
-            : "No hassle. Get a photo strip or GIF ready to send to friends."}
+            ? "Tanpa ribet. Langsung jadi strip foto, tiket IMAX, atau GIF bertema Doomsday yang siap dikirim ke teman."
+            : "No hassle. Get a Doomsday photo strip, IMAX ticket, or GIF ready to send to friends."}
         </p>
         <div className="mt-4 flex flex-col sm:flex-row gap-2.5">
           <Link
             href="/photobox"
-            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#111827] text-white text-[14px] font-bold ps-sticky-btn"
+            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#22C55E] text-[#04130A] hover:bg-[#4ADE80] transition-colors text-[14px] font-extrabold ps-sticky-btn"
           >
             <Camera className="w-4 h-4" />
             {locale === "id" ? "Mulai Foto Sekarang" : "Start Shooting"}
           </Link>
           <Link
             href="/editor?import=1"
-            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-white/70 text-[#111827] text-[14px] font-bold ps-sticky-btn"
+            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#18181B]/90 text-[#F0FDF4] border border-[#4ADE80]/40 hover:bg-[#27272A] transition-colors text-[14px] font-bold ps-sticky-btn"
           >
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-4 h-4 text-[#4ADE80]" />
             {locale === "id" ? "Edit Foto Saja" : "Just Edit a Photo"}
           </Link>
         </div>
-        <p className="mt-5 text-[12px] font-bold">
+        <p className="mt-5 text-[12px] font-bold text-[#86EFAC]">
           {locale === "id" ? "Contoh hasilnya. Ketuk yang kamu suka:" : "Examples. Tap the one you like:"}
         </p>
         <div className="mt-2 grid grid-cols-4 gap-2 sm:gap-3 max-w-xl">
@@ -546,7 +573,7 @@ export default function HomePage() {
               key={tpl.id}
               href={`/photobox?template=${encodeURIComponent(tpl.id)}`}
               aria-label={`${locale === "id" ? "Pakai frame" : "Use frame"} ${locale === "id" ? tpl.title_id : tpl.title_en}`}
-              className={`h-36 sm:h-48 rounded-2xl bg-white/50 p-1.5 flex items-center justify-center transition-transform hover:-translate-y-1 hover:rotate-0 active:scale-95 ${i % 2 ? "rotate-2" : "-rotate-2"}`}
+              className={`h-36 sm:h-48 rounded-2xl bg-[#09090B]/75 border border-[#22C55E]/35 p-1.5 flex items-center justify-center transition-transform hover:-translate-y-1 hover:rotate-0 active:scale-95 ${i % 2 ? "rotate-2" : "-rotate-2"}`}
             >
               <TemplateCanvasPreview
                 document={tpl.document}
@@ -559,13 +586,56 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Dedicated Install Jevallene App Promo Banner (Below Studio & Fitur) */}
+      {/* Beranda Hook Banner: Avengers: Doomsday Collection (Above Jevallene APK) */}
+      <section
+        aria-label="Avengers Doomsday Collection Hook"
+        className="rounded-3xl bg-gradient-to-r from-[#040D08] via-[#072216] to-[#09090B] border-2 border-[#22C55E]/70 p-4 sm:p-5 text-[#F0FDF4] shadow-[0_10px_28px_rgba(5,46,22,0.28)]"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#22C55E]/20 border border-[#4ADE80]/50 text-[#86EFAC] text-[10px] font-extrabold uppercase tracking-wider">
+                <Lock className="w-3 h-3" />
+                {locale === "id" ? "Terbuka Khusus 16 Des" : "Unlocks Dec 16 Only"}
+              </span>
+              <span className="text-[11px] font-mono text-[#4ADE80]">
+                AVENGERS: DOOMSDAY • 35 TEMPLATES
+              </span>
+            </div>
+            <h2 className="text-[16px] sm:text-[18px] font-extrabold tracking-tight text-white">
+              {locale === "id"
+                ? "All hope lies in Doom. Siap abadikan momen nonton film Doomsday?"
+                : "All hope lies in Doom. Ready to capture your Doomsday cinema moment?"}
+            </h2>
+            <p className="text-[12px] sm:text-[13px] text-[#BBF7D0]/85 max-w-2xl">
+              {locale === "id"
+                ? "Dari IMAX Cinema Ticket, Post-Credits Reaction, 3x2 Photobox, hingga IG & TikTok Story — eksklusif terbuka tanggal 16 Desember."
+                : "From IMAX Cinema Tickets and Post-Credits Reactions to 3x2 Photobox & Stories — unlocking exclusively on December 16."}
+            </p>
+          </div>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("doomsday");
+                document.getElementById("home-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#22C55E] text-[#04130A] font-extrabold text-[12px] sm:text-[13px] hover:bg-[#4ADE80] transition-colors cursor-pointer"
+            >
+              <span>{locale === "id" ? "Intip Koleksi Doomsday" : "Preview Doomsday"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Dedicated Install Jevallene App Promo Banner (Below Doomsday Hook) */}
       <section aria-label="Install App Promo">
         <InstallAppButton locale={locale} variant="banner" />
       </section>
 
       {/* Colorful Animated 4-Tab Pill Bar */}
-      <div className="w-full overflow-x-auto no-scrollbar pb-1">
+      <div id="home-tabs" className="w-full overflow-x-auto no-scrollbar pb-1">
         <div className="inline-flex min-w-full sm:min-w-0 items-center gap-2 p-1.5 rounded-2xl bg-brand-surface/90 border border-brand-border shadow-xs">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -1107,40 +1177,44 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* TAB 4: INNSSAAAN BIRTHDAY SPECIAL — Locked until 21 Nov */}
-      {activeTab === "birthday" && (
+      {/* TAB 4: AVENGERS: DOOMSDAY — Locked until Dec 16 (except owner) */}
+      {activeTab === "doomsday" && (
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-[15px] font-bold text-brand-text">
                 {locale === "id"
-                  ? "Spesial Ulang Tahun ke-23 Innssaan • 21 November 🎂"
-                  : "Innssaan's 23rd Birthday Special • November 21 🎂"}
+                  ? "Avengers: Doomsday Collection • 16 Desember"
+                  : "Avengers: Doomsday Collection • December 16"}
               </h2>
               <p className="text-[12px] text-brand-textMuted">
                 {locale === "id"
-                  ? "Koleksi khusus (terkunci & otomatis terbuka pada 21 November)."
-                  : "Dedicated special collection (locked & automatically unlocks on November 21)."}
+                  ? "Koleksi khusus film Avengers: Doomsday (terkunci & otomatis terbuka pada 16 Desember)."
+                  : "Special Avengers: Doomsday collection (locked & automatically unlocks on December 16)."}
               </p>
             </div>
             <Link
-              href="/templates?filter=birthday_special"
-              className="text-[13px] font-semibold text-[#D6457F] hover:underline shrink-0"
+              href="/templates?q=doom"
+              className="text-[13px] font-semibold text-[#16A34A] hover:underline shrink-0"
             >
               {locale === "id" ? "Lihat semua" : "View all"}
             </Link>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {innssaanBirthdayTemplates.map((tpl) => {
+            {doomsdayTemplates.map((tpl) => {
               const title = locale === "id" ? tpl.title_id : tpl.title_en;
-              const locked = isTemplateLocked(tpl);
+              const locked = isTemplateLocked(tpl, undefined, user?.email);
               const shotCount = getSlotCount(tpl.document);
 
               return locked ? (
-                <div
+                <button
                   key={tpl.id}
-                  className="rounded-2xl bg-brand-surface border border-brand-border p-3 flex flex-col justify-between gap-2.5 opacity-90 cursor-not-allowed"
+                  type="button"
+                  onClick={() => {
+                    if (!user) openAuthModal();
+                  }}
+                  className="text-left rounded-2xl bg-brand-surface border border-brand-border p-3 flex flex-col justify-between gap-2.5 opacity-95 hover:border-[#22C55E]/60 transition-colors cursor-pointer"
                 >
                   <div className="relative h-36 rounded-xl bg-brand-surfaceMuted p-2 flex items-center justify-center overflow-hidden">
                     <TemplateCanvasPreview
@@ -1149,12 +1223,12 @@ export default function HomePage() {
                       scale={0.18}
                       className="max-h-full max-w-full w-auto h-auto object-contain blur-[2px] brightness-75"
                     />
-                    <div className="absolute inset-0 bg-black/35 backdrop-blur-[2px] flex flex-col items-center justify-center gap-1 p-2 text-center">
-                      <span className="w-8 h-8 rounded-full bg-white/95 text-[#111827] flex items-center justify-center shadow">
+                    <div className="absolute inset-0 bg-black/45 backdrop-blur-[2px] flex flex-col items-center justify-center gap-1 p-2 text-center">
+                      <span className="w-8 h-8 rounded-full bg-[#052E16]/95 border border-[#22C55E]/70 text-[#4ADE80] flex items-center justify-center shadow">
                         <Lock className="w-4 h-4" />
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#111827]/90 text-white text-[10px] font-bold">
-                        {locale === "id" ? "Terbuka 21 Nov" : "Unlocks Nov 21"}
+                      <span className="px-2 py-0.5 rounded-full bg-[#052E16]/95 border border-[#22C55E]/60 text-[#DCFCE7] text-[10px] font-bold">
+                        {locale === "id" ? "Terbuka 16 Des" : "Unlocks Dec 16"}
                       </span>
                     </div>
                   </div>
@@ -1162,17 +1236,25 @@ export default function HomePage() {
                     <div className="text-[12px] font-bold text-brand-text truncate">{title}</div>
                     <div className="text-[10px] text-brand-textMuted mt-0.5 flex items-center gap-1">
                       <Lock className="w-3 h-3 shrink-0" />
-                      <span>{locale === "id" ? "Terkunci · 21 Nov" : "Locked · Nov 21"}</span>
+                      <span>
+                        {!user
+                          ? locale === "id"
+                            ? "Terkunci · Login Akun"
+                            : "Locked · Sign in"
+                          : locale === "id"
+                            ? "Terkunci · 16 Des"
+                            : "Locked · Dec 16"}
+                      </span>
                     </div>
                   </div>
-                </div>
+                </button>
               ) : (
                 <Link
                   key={tpl.id}
                   href={`/photobox?template=${encodeURIComponent(tpl.id)}`}
-                  className="group rounded-2xl bg-[#FEF3C7] p-3 flex flex-col justify-between gap-2.5 ps-sticky-card ps-scratch-surface"
+                  className="group rounded-2xl bg-[#052E16] border border-[#22C55E]/60 p-3 flex flex-col justify-between gap-2.5 ps-sticky-card ps-scratch-surface"
                 >
-                  <div className="h-36 rounded-xl bg-white/90 border border-[#111827]/15 p-2 flex items-center justify-center overflow-hidden">
+                  <div className="h-36 rounded-xl bg-[#09090B]/80 border border-[#22C55E]/30 p-2 flex items-center justify-center overflow-hidden">
                     <TemplateCanvasPreview
                       document={tpl.document}
                       slotImages={getSampleSlotImages(shotCount)}
@@ -1181,8 +1263,8 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[12px] font-bold text-[#111827] truncate">{title}</div>
-                    <div className="text-[10px] font-semibold text-[#92400E] mt-0.5 flex items-center justify-between">
+                    <div className="text-[12px] font-bold text-[#F0FDF4] truncate">{title}</div>
+                    <div className="text-[10px] font-semibold text-[#4ADE80] mt-0.5 flex items-center justify-between">
                       <span>{locale === "id" ? "Pakai Sekarang" : "Use Now"}</span>
                       <ArrowRight className="w-3 h-3" />
                     </div>

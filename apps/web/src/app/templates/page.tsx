@@ -16,6 +16,7 @@ import {
   BUILTIN_TEMPLATES,
   getSlotCount,
   getTemplateAddedTimestamp,
+  getTemplateUnlockLabel,
   isTemplateLocked,
   isTemplateNew,
   type FilterPreset,
@@ -35,7 +36,9 @@ import { getSampleSlotImages } from "@/lib/sample-photos";
 
 type SortMode = "featured" | "popular" | "newest";
 
-const CATEGORIES: { id: "all" | TemplateCategory; label: string }[] = [
+type CategoryFilter = "all" | "doomsday" | TemplateCategory;
+
+const CATEGORIES: { id: CategoryFilter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "photobox", label: "Photobox" },
   { id: "polaroid", label: "Polaroid" },
@@ -44,7 +47,7 @@ const CATEGORIES: { id: "all" | TemplateCategory; label: string }[] = [
   { id: "tiktok_story", label: "TikTok Story" },
   { id: "tiktok_feed", label: "TikTok Feed" },
   { id: "collage", label: "Collage" },
-  { id: "birthday_special", label: "Innssaan Birthday 🎂" },
+  { id: "doomsday", label: "Doomsday 🔒" },
 ];
 
 function TemplatesLibraryContent() {
@@ -54,7 +57,7 @@ function TemplatesLibraryContent() {
 
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
-  const [category, setCategory] = useState<"all" | TemplateCategory>("all");
+  const [category, setCategory] = useState<CategoryFilter>("all");
   const [sortBy, setSortBy] = useState<SortMode>("featured");
   const [visibleLimit, setVisibleLimit] = useState(24);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -95,7 +98,7 @@ function TemplatesLibraryContent() {
   }, [searchParams]);
 
   const openTemplateModal = (tpl: TemplatePreset) => {
-    if (isTemplateLocked(tpl, nowMs)) return;
+    if (isTemplateLocked(tpl, nowMs, user?.email)) return;
     setSelectedTemplate(tpl);
     setShowSamplePhotos(true);
     setPreviewFilter(undefined);
@@ -105,7 +108,11 @@ function TemplatesLibraryContent() {
     const q = deferredQuery.trim().toLowerCase();
     const list = BUILTIN_TEMPLATES.filter((tpl) => {
       if (category === "all" && !q && tpl.category === "birthday_special") return false;
-      if (category !== "all" && tpl.category !== category) return false;
+      if (category === "doomsday") {
+        if (!tpl.id.startsWith("doom-")) return false;
+      } else if (category !== "all" && tpl.category !== category) {
+        return false;
+      }
       if (q) {
         const title = (locale === "id" ? tpl.title_id : tpl.title_en).toLowerCase();
         const desc = (locale === "id" ? tpl.description_id : tpl.description_en).toLowerCase();
@@ -122,7 +129,7 @@ function TemplatesLibraryContent() {
     });
 
     return [...list].sort((a, b) => {
-      const lockDiff = Number(isTemplateLocked(a, nowMs)) - Number(isTemplateLocked(b, nowMs));
+      const lockDiff = Number(isTemplateLocked(a, nowMs, user?.email)) - Number(isTemplateLocked(b, nowMs, user?.email));
       if (lockDiff !== 0) return lockDiff;
       if (sortBy === "popular") return b.popularity_score - a.popularity_score;
       const newDiff = Number(isTemplateNew(b, nowMs)) - Number(isTemplateNew(a, nowMs));
@@ -135,7 +142,7 @@ function TemplatesLibraryContent() {
         b.popularity_score - a.popularity_score
       );
     });
-  }, [category, deferredQuery, sortBy, locale, nowMs]);
+  }, [category, deferredQuery, sortBy, locale, nowMs, user?.email]);
 
   useEffect(() => {
     setVisibleLimit(24);
@@ -233,9 +240,13 @@ function TemplatesLibraryContent() {
               type="button"
               onClick={() => setCategory(cat.id)}
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
-                category === cat.id
-                  ? "bg-[#BCA7FF] text-[#111827] font-bold ps-sticky-btn"
-                  : "bg-brand-surfaceMuted/50 border border-brand-border text-brand-textMuted hover:text-brand-text"
+                cat.id === "doomsday"
+                  ? category === "doomsday"
+                    ? "bg-[#16A34A] text-white border border-[#86EFAC] font-extrabold shadow-[0_0_16px_rgba(34,197,94,0.45)]"
+                    : "bg-[#052E16]/90 border border-[#22C55E]/70 text-[#4ADE80] hover:bg-[#052E16] font-bold"
+                  : category === cat.id
+                    ? "bg-brand-text text-brand-bg font-bold ps-sticky-btn"
+                    : "bg-brand-surfaceMuted border border-brand-borderStrong text-brand-text/85 hover:text-brand-text hover:border-brand-text/50"
               }`}
             >
               {cat.id === "all" ? t.templates.allCategories : cat.label}
@@ -256,22 +267,30 @@ function TemplatesLibraryContent() {
             const isFav = favorites.includes(tpl.id);
             const title = locale === "id" ? tpl.title_id : tpl.title_en;
             const shotCount = getSlotCount(tpl.document);
-            const locked = isTemplateLocked(tpl, nowMs);
+            const locked = isTemplateLocked(tpl, nowMs, user?.email);
+            const unlockLabel = getTemplateUnlockLabel(tpl, locale);
 
             return (
               <div
                 key={tpl.id}
                 onClick={() => {
-                  if (!locked) openTemplateModal(tpl);
+                  if (!locked) {
+                    openTemplateModal(tpl);
+                  } else if (!user) {
+                    openAuthModal();
+                  }
                 }}
                 role="button"
-                tabIndex={locked ? -1 : 0}
-                aria-disabled={locked}
+                tabIndex={0}
+                aria-disabled={locked && Boolean(user)}
                 onKeyDown={(e) => {
-                  if (!locked && (e.key === "Enter" || e.key === " ")) openTemplateModal(tpl);
+                  if (e.key === "Enter" || e.key === " ") {
+                    if (!locked) openTemplateModal(tpl);
+                    else if (!user) openAuthModal();
+                  }
                 }}
                 className={`group rounded-2xl bg-brand-surface nb-box overflow-hidden flex flex-col ${
-                  locked ? "cursor-not-allowed opacity-90" : "cursor-pointer nb-box-interactive"
+                  locked && user ? "cursor-not-allowed opacity-90" : "cursor-pointer nb-box-interactive"
                 }`}
               >
                 <div className="bg-brand-surfaceMuted p-2.5 sm:p-4 flex items-center justify-center relative h-[230px] sm:h-[300px]">
@@ -290,7 +309,7 @@ function TemplatesLibraryContent() {
                         <Lock className="w-5 h-5" strokeWidth={2.25} />
                       </span>
                       <span className="px-2.5 py-1 rounded-full bg-[#111827]/90 text-white text-[11px] font-bold tracking-wide">
-                        {locale === "id" ? "Terbuka 21 Nov" : "Unlocks Nov 21"}
+                        {locale === "id" ? `Terbuka ${unlockLabel}` : `Unlocks ${unlockLabel}`}
                       </span>
                     </div>
                   )}
@@ -340,7 +359,7 @@ function TemplatesLibraryContent() {
                     >
                       <Lock className="w-3 h-3 shrink-0" strokeWidth={2.25} />
                       <span className="truncate">
-                        {locale === "id" ? "Terkunci · 21 Nov" : "Locked · Nov 21"}
+                        {locale === "id" ? `Terkunci · ${unlockLabel}` : `Locked · ${unlockLabel}`}
                       </span>
                     </button>
                   ) : (

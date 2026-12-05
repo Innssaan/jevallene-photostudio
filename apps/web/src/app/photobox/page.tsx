@@ -41,6 +41,7 @@ import { PhotoboxTemplateModal } from "@/components/photobox/PhotoboxTemplateMod
 import { ShareResultModal } from "@/components/share/ShareResultModal";
 import { adaptTemplateToGridSize } from "@/lib/template-grid-adapter";
 import { FILTER_PRESETS, getFilterCss } from "@/lib/filters";
+import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { addLocalTimelineEntry, saveLocalProject } from "@/lib/local-store";
 import { generateAnimatedStripGif } from "@/lib/animated-strip";
@@ -69,6 +70,7 @@ function playShutterSound() {
 
 function PhotoboxStudioContent() {
   const { locale, t } = useI18n();
+  const { user } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -118,7 +120,7 @@ function PhotoboxStudioContent() {
   useEffect(() => {
     const param = searchParams.get("template");
     const preset = param ? getBuiltinTemplateById(param) : undefined;
-    if (param && preset && !isTemplateLocked(preset)) {
+    if (param && preset && !isTemplateLocked(preset, undefined, user?.email)) {
       setSelectedTemplateId(param);
       setCustomGridShots(null);
     }
@@ -126,7 +128,7 @@ function PhotoboxStudioContent() {
     if (devParam) {
       setSelectedDeviceId(devParam);
     }
-  }, [searchParams]);
+  }, [searchParams, user?.email]);
 
   const handleSelectTemplate = useCallback((tplId: string) => {
     setSelectedTemplateId(tplId);

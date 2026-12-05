@@ -16,6 +16,7 @@ import { SOCIAL_POLAROID_TEMPLATES } from "./social-polaroid-presets.js";
 import { POLKADOT_TEMPLATES } from "./polkadot-presets.js";
 import { BIRTHDAY_TEMPLATES } from "./birthday-presets.js";
 import { SPOTIFY_PLAYLIST_TEMPLATES } from "./spotify-presets.js";
+import { DOOM_TEMPLATES } from "./doom-presets.js";
 
 const PLAYFAIR = "'Playfair Display', Georgia, serif";
 const SANS = "'Plus Jakarta Sans', system-ui, sans-serif";
@@ -41,17 +42,54 @@ export interface TemplatePreset {
   added_at?: string;
   /** Optional ISO-8601 timestamp before which this template is locked */
   unlock_at?: string;
+  /** Optional ISO-8601 timestamp at or after which this template locks again */
+  lock_after?: string;
+  /** Optional list of account emails allowed to bypass date locks */
+  owner_bypass_emails?: readonly string[];
   document: TemplateDocument;
 }
 
+export const DEFAULT_OWNER_BYPASS_EMAILS = ["rifkitv21@gmail.com"] as const;
+
 export function isTemplateLocked(
-  preset: Pick<TemplatePreset, "unlock_at">,
-  nowMs: number = Date.now()
+  preset: Pick<TemplatePreset, "unlock_at" | "lock_after" | "owner_bypass_emails">,
+  nowMs: number = Date.now(),
+  userEmail?: string | null
 ): boolean {
-  if (!preset.unlock_at) return false;
+  const normalizedEmail = userEmail?.trim().toLowerCase();
+  if (normalizedEmail) {
+    const bypassList = preset.owner_bypass_emails ?? DEFAULT_OWNER_BYPASS_EMAILS;
+    if (bypassList.some((e) => e.trim().toLowerCase() === normalizedEmail)) {
+      return false;
+    }
+  }
+  if (preset.unlock_at) {
+    const unlockMs = Date.parse(preset.unlock_at);
+    if (Number.isFinite(unlockMs) && nowMs < unlockMs) return true;
+  }
+  if (preset.lock_after) {
+    const lockAfterMs = Date.parse(preset.lock_after);
+    if (Number.isFinite(lockAfterMs) && nowMs >= lockAfterMs) return true;
+  }
+  return false;
+}
+
+export function getTemplateUnlockLabel(
+  preset: Pick<TemplatePreset, "unlock_at">,
+  locale: string = "id"
+): string {
+  if (!preset.unlock_at) return locale === "id" ? "Terkunci" : "Locked";
   const unlockMs = Date.parse(preset.unlock_at);
-  if (!Number.isFinite(unlockMs)) return false;
-  return nowMs < unlockMs;
+  if (!Number.isFinite(unlockMs)) return locale === "id" ? "Terkunci" : "Locked";
+  try {
+    return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {
+      day: "numeric",
+      month: "short",
+      timeZone: "Asia/Jakarta",
+    }).format(new Date(unlockMs));
+  } catch {
+    return locale === "id" ? "Terkunci" : "Locked";
+  }
 }
 
 export function getTemplateAddedTimestamp(preset: Pick<TemplatePreset, "added_at">): number {
@@ -2278,6 +2316,7 @@ export const BUILTIN_TEMPLATES: TemplatePreset[] = [
       }),
     },
   },
+  ...DOOM_TEMPLATES,
   ...SOCIAL_POLAROID_TEMPLATES,
   ...POLKADOT_TEMPLATES,
   ...BIRTHDAY_TEMPLATES,

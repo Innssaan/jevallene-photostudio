@@ -5,10 +5,12 @@ import { Check, LayoutGrid, Lock, Search, X } from "lucide-react";
 import {
   BUILTIN_TEMPLATES,
   getSlotCount,
+  getTemplateUnlockLabel,
   isTemplateLocked,
   type TemplateCategory,
 } from "@photostudio/shared-types";
 import { TemplateCanvasPreview } from "@/components/templates/TemplateCanvasPreview";
+import { useAuth } from "@/lib/auth";
 
 interface PhotoboxTemplateModalProps {
   open: boolean;
@@ -38,6 +40,7 @@ export function PhotoboxTemplateModal({
   onSelect,
   onClose,
 }: PhotoboxTemplateModalProps) {
+  const { user } = useAuth();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | TemplateCategory>(defaultCategory);
   const [visibleLimit, setVisibleLimit] = useState(24);
@@ -147,7 +150,8 @@ export function PhotoboxTemplateModal({
               const title = locale === "id" ? tpl.title_id : tpl.title_en;
               const shots = getSlotCount(tpl.document);
               const isSelected = tpl.id === selectedTemplateId;
-              const locked = isTemplateLocked(tpl);
+              const locked = isTemplateLocked(tpl, undefined, user?.email);
+              const unlockLabel = getTemplateUnlockLabel(tpl, locale);
               return (
                 <button
                   key={tpl.id}
@@ -176,7 +180,7 @@ export function PhotoboxTemplateModal({
                       <div className="absolute inset-0 bg-black/35 flex flex-col items-center justify-center gap-1 p-2 text-center">
                         <Lock className="w-5 h-5 text-white" />
                         <span className="px-2 py-0.5 rounded-full bg-black/80 text-white text-[10px] font-bold">
-                          {locale === "id" ? "Terbuka 21 Nov" : "Unlocks Nov 21"}
+                          {locale === "id" ? `Terbuka ${unlockLabel}` : `Unlocks ${unlockLabel}`}
                         </span>
                       </div>
                     )}
