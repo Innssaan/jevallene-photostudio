@@ -362,8 +362,8 @@ export default function HomePage() {
             </h2>
             <p className="text-[11px] text-[#BBF7D0]/80 mt-1">
               {locale === "id"
-                ? "35 template IMAX Ticket, Post-Credits & Story — terbuka khusus 16 Desember."
-                : "35 IMAX Ticket, Post-Credits & Story templates — unlocks Dec 16."}
+                ? "50 template IMAX Ticket, Post-Credits & Story — terbuka khusus 16 Desember."
+                : "50 IMAX Ticket, Post-Credits & Story templates — unlocks Dec 16."}
             </p>
           </div>
 
@@ -599,7 +599,7 @@ export default function HomePage() {
                 {locale === "id" ? "Terbuka Khusus 16 Des" : "Unlocks Dec 16 Only"}
               </span>
               <span className="text-[11px] font-mono text-[#4ADE80]">
-                AVENGERS: DOOMSDAY • 35 TEMPLATES
+                AVENGERS: DOOMSDAY • 50 TEMPLATES
               </span>
             </div>
             <h2 className="text-[16px] sm:text-[18px] font-extrabold tracking-tight text-white">

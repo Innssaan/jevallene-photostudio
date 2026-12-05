@@ -7,7 +7,22 @@ const MONO = "'Space Mono', monospace";
 const BEBAS = "'Bebas Neue', Impact, sans-serif";
 const PLAYFAIR = "'Playfair Display', Georgia, serif";
 
-const ADDED_AT = "2026-12-06T02:26:00+07:00";
+const ADDED_AT = "2026-12-06T03:02:00+07:00";
+
+/** Subtle corner sparkles & stars around canvas for extra studio flair */
+function cornerSparkles(
+  id: string,
+  w: number,
+  h: number,
+  color: string,
+  pad = 26
+): TemplateLayer[] {
+  return [
+    { id: `${id}-sp1`, type: "shape", shapeKind: "sparkle", zIndex: 11, x: pad, y: pad, width: 22, height: 22, visible: true, tintColor: color, opacity: 0.9 },
+    { id: `${id}-sp2`, type: "shape", shapeKind: "sparkle", zIndex: 11, x: w - pad - 22, y: pad, width: 22, height: 22, visible: true, tintColor: color, opacity: 0.9 },
+    { id: `${id}-st1`, type: "shape", shapeKind: "star", zIndex: 11, x: pad, y: h - pad - 20, width: 18, height: 18, visible: true, tintColor: color, opacity: 0.85 },
+  ];
+}
 
 /** Double-layered studio borders around photo slots for crisp depth */
 function slotFrames(
@@ -4024,6 +4039,768 @@ const RAW_DOOM_TEMPLATES: TemplatePreset[] = [
         contrastMode: "light",
         style: "minimal",
       }),
+    },
+  },
+
+  // =========================================================================
+  // E. NEW DOOMSDAY ENSEMBLE, LOGO, MULTIVERSE, WHITE & SPIDEY PACK (15 TEMPLATES)
+  // =========================================================================
+
+  // 36. ENSEMBLE "A" POSTER 4-CUT
+  {
+    id: "doom-orig-ensemble-a-4cut",
+    slug: "doom-orig-ensemble-a-4cut",
+    title_id: "Doomsday Ensemble — Avengers 'A' 4-Cut",
+    title_en: "Doomsday Ensemble — Avengers 'A' 4-Cut",
+    description_id:
+      "\"Doom is no man's second choice.\" Poster ensemble Avengers 'A' hijau dengan 4 kotak foto, badge IMAX 3D, segel rune, & barcode.",
+    description_en:
+      "\"Doom is no man's second choice.\" Green Avengers 'A' ensemble poster with 4 photo boxes, IMAX 3D badge, rune seal, and barcode.",
+    category: "photobox",
+    theme: "dark",
+    popularity_score: 100,
+    is_featured: true,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-ensemble-a-4cut",
+      version: 1,
+      category: "photobox",
+      theme: "dark",
+      canvas: {
+        width: 1080,
+        height: 1620,
+        aspectRatio: "2:3",
+        background: { type: "image", value: "/templates/doom/doom-ensemble-a.jpg" },
+      },
+      slots: [
+        { id: "slot-1", index: 0, x: 56, y: 150, width: 320, height: 420, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 704, y: 150, width: 320, height: 420, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 56, y: 1010, width: 320, height: 420, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-4", index: 3, x: 704, y: 1010, width: 320, height: 420, borderRadius: 12, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("ens-a-4", 1080, 1620, "#4ADE80", 24),
+        ...hookBanner("ens-a-hook", 240, 56, 600, 50, "rgba(4, 24, 15, 0.92)", "#4ADE80", "#DCFCE7", "DOOM IS NO MAN'S SECOND CHOICE", 15, MONO, 2.5),
+        { id: "ens-a-badge-1", type: "sticker", assetId: "badge:IMAX 3D|#052E16|#4ADE80", zIndex: 12, x: 56, y: 600, width: 120, height: 70, rotation: -6, visible: true },
+        { id: "ens-a-badge-2", type: "sticker", assetId: "badge:DEC 16|#18181B|#FDE047", zIndex: 12, x: 896, y: 600, width: 120, height: 70, rotation: 6, visible: true },
+        { id: "ens-a-seal", type: "sticker", assetId: DOOM_ART.arcaneRuneSeal, zIndex: 11, x: 460, y: 730, width: 160, height: 160, visible: true, opacity: 0.45 },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 56, y: 150, width: 320, height: 420, borderRadius: 12 },
+            { id: "slot-2", index: 1, x: 704, y: 150, width: 320, height: 420, borderRadius: 12 },
+            { id: "slot-3", index: 2, x: 56, y: 1010, width: 320, height: 420, borderRadius: 12 },
+            { id: "slot-4", index: 3, x: 704, y: 1010, width: 320, height: 420, borderRadius: 12 },
+          ],
+          "#4ADE80",
+          4,
+          "#FDE047"
+        ),
+        { id: "ens-a-barcode", type: "shape", shapeKind: "barcode", zIndex: 11, x: 56, y: 1476, width: 220, height: 48, visible: true, tintColor: "#DCFCE7", opacity: 0.9 },
+        { id: "ens-a-date", type: "date", zIndex: 11, x: 300, y: 1488, width: 420, height: 28, visible: true, content: "ENSEMBLE ARCHIVE // {{date}}", fontFamily: MONO, fontSize: 15, color: "#86EFAC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light", style: "minimal" }),
+    },
+  },
+
+  // 37. ENSEMBLE "A" 3x2 PHOTOBOX (6-CUT)
+  {
+    id: "doom-orig-ensemble-a-3x2-6cut",
+    slug: "doom-orig-ensemble-a-3x2-6cut",
+    title_id: "Doomsday Ensemble — Avengers 'A' 3x2 (6-Cut)",
+    title_en: "Doomsday Ensemble — Avengers 'A' 3x2 (6-Cut)",
+    description_id:
+      "\"Assemble for Doomsday.\" Grid 3x2 (6 foto) berlatar poster ensemble Avengers 'A' lengkap dengan badge & barcode.",
+    description_en:
+      "\"Assemble for Doomsday.\" 3x2 photobox grid (6 photos) over the green Avengers 'A' ensemble poster with badges and barcode.",
+    category: "photobox",
+    theme: "dark",
+    popularity_score: 98,
+    is_featured: true,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-ensemble-a-3x2-6cut",
+      version: 1,
+      category: "photobox",
+      theme: "dark",
+      canvas: { width: 1200, height: 900, aspectRatio: "custom", background: { type: "image", value: "/templates/doom/doom-ensemble-a.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 56, y: 126, width: 340, height: 320, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 430, y: 126, width: 340, height: 320, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 804, y: 126, width: 340, height: 320, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-4", index: 3, x: 56, y: 474, width: 340, height: 320, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-5", index: 4, x: 430, y: 474, width: 340, height: 320, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-6", index: 5, x: 804, y: 474, width: 340, height: 320, borderRadius: 12, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("ens-3x2", 1200, 900, "#4ADE80", 20),
+        ...hookBanner("ens-3x2-hook", 56, 44, 620, 50, "rgba(4, 24, 15, 0.92)", "#4ADE80", "#DCFCE7", "ASSEMBLE FOR DOOMSDAY // 3X2 GRID", 15, MONO, 2.5),
+        { id: "ens-3x2-badge", type: "sticker", assetId: "badge:DOOMSDAY|#16A34A|#FFFFFF", zIndex: 12, x: 960, y: 38, width: 120, height: 64, rotation: 4, visible: true },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 56, y: 126, width: 340, height: 320, borderRadius: 12 },
+            { id: "slot-2", index: 1, x: 430, y: 126, width: 340, height: 320, borderRadius: 12 },
+            { id: "slot-3", index: 2, x: 804, y: 126, width: 340, height: 320, borderRadius: 12 },
+            { id: "slot-4", index: 3, x: 56, y: 474, width: 340, height: 320, borderRadius: 12 },
+            { id: "slot-5", index: 4, x: 430, y: 474, width: 340, height: 320, borderRadius: 12 },
+            { id: "slot-6", index: 5, x: 804, y: 474, width: 340, height: 320, borderRadius: 12 },
+          ],
+          "#4ADE80",
+          4,
+          "#22C55E"
+        ),
+        { id: "ens-3x2-barcode", type: "shape", shapeKind: "barcode", zIndex: 11, x: 56, y: 822, width: 190, height: 42, visible: true, tintColor: "#DCFCE7", opacity: 0.9 },
+        { id: "ens-3x2-date", type: "date", zIndex: 11, x: 270, y: 832, width: 420, height: 24, visible: true, content: "AVENGERS: DOOMSDAY // {{date}}", fontFamily: MONO, fontSize: 13, color: "#86EFAC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light", style: "minimal" }),
+    },
+  },
+
+  // 38. ENSEMBLE "A" IG STORY 3-CUT
+  {
+    id: "doom-orig-ensemble-a-story-3cut",
+    slug: "doom-orig-ensemble-a-story-3cut",
+    title_id: "Doomsday Ensemble — IG Story 3-Cut",
+    title_en: "Doomsday Ensemble — IG Story 3-Cut",
+    description_id:
+      "\"Who survives Doomsday?\" IG Story 9:16 berlatar ensemble Avengers 'A' dengan 3 kotak foto, badge, & rating ★★★★★.",
+    description_en:
+      "\"Who survives Doomsday?\" 9:16 IG Story over the Avengers 'A' ensemble poster with 3 photo slots, badges, and ★★★★★ rating.",
+    category: "ig_story",
+    theme: "dark",
+    popularity_score: 97,
+    is_featured: false,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-ensemble-a-story-3cut",
+      version: 1,
+      category: "ig_story",
+      theme: "dark",
+      canvas: { width: 1080, height: 1920, aspectRatio: "9:16", background: { type: "image", value: "/templates/doom/doom-ensemble-a.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 84, y: 210, width: 440, height: 500, borderRadius: 16, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 556, y: 210, width: 440, height: 500, borderRadius: 16, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 84, y: 1180, width: 912, height: 470, borderRadius: 16, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("ens-st", 1080, 1920, "#4ADE80", 28),
+        ...hookBanner("ens-st-hook", 180, 96, 720, 56, "rgba(4, 24, 15, 0.92)", "#4ADE80", "#F0FDF4", "WHO SURVIVES DOOMSDAY? // STORY", 18, MONO, 2.5),
+        { id: "ens-st-badge", type: "sticker", assetId: "badge:NO SPOILERS|#09090B|#FDE047", zIndex: 12, x: 760, y: 1676, width: 140, height: 70, rotation: -4, visible: true },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 84, y: 210, width: 440, height: 500, borderRadius: 16 },
+            { id: "slot-2", index: 1, x: 556, y: 210, width: 440, height: 500, borderRadius: 16 },
+            { id: "slot-3", index: 2, x: 84, y: 1180, width: 912, height: 470, borderRadius: 16 },
+          ],
+          "#4ADE80",
+          4,
+          "#22C55E"
+        ),
+        { id: "ens-st-rate", type: "text", zIndex: 11, x: 84, y: 1684, width: 420, height: 34, visible: true, content: "★★★★★  IMAX EXPERIENCE", fontFamily: MONO, fontSize: 20, color: "#FDE047", align: "left", letterSpacing: 2 },
+        { id: "ens-st-date", type: "date", zIndex: 11, x: 84, y: 1732, width: 420, height: 28, visible: true, content: "{{date}}", fontFamily: MONO, fontSize: 16, color: "#86EFAC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light", style: "minimal" }),
+    },
+  },
+
+  // 39. OFFICIAL LOGO HEADER 4-CUT (WITH LOTS OF PERINTILAN)
+  {
+    id: "doom-orig-logo-4cut",
+    slug: "doom-orig-logo-4cut",
+    title_id: "Avengers: Doomsday — Official Logo 4-Cut",
+    title_en: "Avengers: Doomsday — Official Logo 4-Cut",
+    description_id:
+      "\"Official Premiere Edition.\" Logo resmi MARVEL AVENGERS DOOMSDAY di atas 4 slot foto lengkap dengan perintilan rune, crest, & badge IMAX.",
+    description_en:
+      "\"Official Premiere Edition.\" Official MARVEL AVENGERS DOOMSDAY logo header over 4 photo slots packed with rune seals, crests & badges.",
+    category: "photobox",
+    theme: "dark",
+    popularity_score: 100,
+    is_featured: true,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-logo-4cut",
+      version: 1,
+      category: "photobox",
+      theme: "dark",
+      canvas: {
+        width: 800,
+        height: 1200,
+        aspectRatio: "2:3",
+        background: { type: "gradient", value: "linear-gradient(180deg, #000000 0%, #051F13 55%, #000000 100%)" },
+      },
+      slots: [
+        { id: "slot-1", index: 0, x: 52, y: 236, width: 336, height: 356, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 412, y: 236, width: 336, height: 356, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 52, y: 616, width: 336, height: 356, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-4", index: 3, x: 412, y: 616, width: 336, height: 356, borderRadius: 10, filter: "cinematic" },
+      ],
+      layers: [
+        { id: "logo-grid", type: "shape", shapeKind: "grid", zIndex: -4, x: 0, y: 0, width: 800, height: 1200, visible: true, tintColor: "rgba(34, 197, 94, 0.08)", strokeWidth: 1 },
+        { id: "logo-seal-bg", type: "sticker", assetId: DOOM_ART.arcaneRuneSeal, zIndex: -2, x: 240, y: 440, width: 320, height: 320, visible: true, opacity: 0.25 },
+        { id: "logo-official-top", type: "sticker", assetId: "/templates/doom/doom-logo-official.jpg", zIndex: 6, x: 170, y: 18, width: 460, height: 210, visible: true },
+        { id: "logo-crest-l", type: "sticker", assetId: DOOM_ART.doomMaskCrest, zIndex: 7, x: 46, y: 58, width: 92, height: 102, visible: true },
+        { id: "logo-reticle-r", type: "sticker", assetId: DOOM_ART.ironArcReticle, zIndex: 7, x: 660, y: 64, width: 88, height: 88, visible: true },
+        ...cornerSparkles("logo-4", 800, 1200, "#4ADE80", 20),
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 52, y: 236, width: 336, height: 356, borderRadius: 10 },
+            { id: "slot-2", index: 1, x: 412, y: 236, width: 336, height: 356, borderRadius: 10 },
+            { id: "slot-3", index: 2, x: 52, y: 616, width: 336, height: 356, borderRadius: 10 },
+            { id: "slot-4", index: 3, x: 412, y: 616, width: 336, height: 356, borderRadius: 10 },
+          ],
+          "#4ADE80",
+          3,
+          "#22C55E"
+        ),
+        { id: "logo-badge-1", type: "sticker", assetId: "badge:IMAX LASER|#052E16|#4ADE80", zIndex: 12, x: 52, y: 988, width: 110, height: 58, rotation: -3, visible: true },
+        { id: "logo-badge-2", type: "sticker", assetId: "badge:DEC 16|#18181B|#FDE047", zIndex: 12, x: 244, y: 988, width: 100, height: 58, rotation: 3, visible: true },
+        { id: "logo-helm", type: "sticker", assetId: DOOM_ART.crushedHelmEmblem, zIndex: 11, x: 430, y: 982, width: 94, height: 74, visible: true },
+        { id: "logo-barcode", type: "shape", shapeKind: "barcode", zIndex: 11, x: 52, y: 1068, width: 200, height: 38, visible: true, tintColor: "#DCFCE7", opacity: 0.9 },
+        { id: "logo-date", type: "date", zIndex: 11, x: 274, y: 1078, width: 320, height: 24, visible: true, content: "PREMIERE // {{date}}", fontFamily: MONO, fontSize: 13, color: "#86EFAC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light" }),
+    },
+  },
+
+  // 40. OFFICIAL LOGO 3x2 PHOTOBOX (6-CUT)
+  {
+    id: "doom-orig-logo-3x2-6cut",
+    slug: "doom-orig-logo-3x2-6cut",
+    title_id: "Avengers: Doomsday — Official Logo 3x2 (6-Cut)",
+    title_en: "Avengers: Doomsday — Official Logo 3x2 (6-Cut)",
+    description_id:
+      "\"Official 3x2 Edition.\" Grid 3x2 (6 foto) dengan logo resmi AVENGERS DOOMSDAY, crest Doom, badge, & barcode.",
+    description_en:
+      "\"Official 3x2 Edition.\" 3x2 photobox grid (6 photos) featuring the official AVENGERS DOOMSDAY logo, Doom crest, badges & barcode.",
+    category: "photobox",
+    theme: "dark",
+    popularity_score: 99,
+    is_featured: true,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-logo-3x2-6cut",
+      version: 1,
+      category: "photobox",
+      theme: "dark",
+      canvas: { width: 1200, height: 900, aspectRatio: "custom", background: { type: "solid", value: "#020604" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 56, y: 164, width: 340, height: 300, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 430, y: 164, width: 340, height: 300, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 804, y: 164, width: 340, height: 300, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-4", index: 3, x: 56, y: 492, width: 340, height: 300, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-5", index: 4, x: 430, y: 492, width: 340, height: 300, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-6", index: 5, x: 804, y: 492, width: 340, height: 300, borderRadius: 10, filter: "cinematic" },
+      ],
+      layers: [
+        { id: "l3x2-grid", type: "shape", shapeKind: "grid", zIndex: -4, x: 0, y: 0, width: 1200, height: 900, visible: true, tintColor: "rgba(34, 197, 94, 0.08)", strokeWidth: 1 },
+        { id: "l3x2-logo", type: "sticker", assetId: "/templates/doom/doom-logo-official.jpg", zIndex: 6, x: 420, y: 8, width: 360, height: 148, visible: true },
+        { id: "l3x2-crest", type: "sticker", assetId: DOOM_ART.doomMaskCrest, zIndex: 7, x: 56, y: 24, width: 96, height: 106, visible: true },
+        { id: "l3x2-seal", type: "sticker", assetId: DOOM_ART.arcaneRuneSeal, zIndex: 7, x: 1044, y: 24, width: 100, height: 100, visible: true },
+        ...cornerSparkles("l3x2", 1200, 900, "#4ADE80", 16),
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 56, y: 164, width: 340, height: 300, borderRadius: 10 },
+            { id: "slot-2", index: 1, x: 430, y: 164, width: 340, height: 300, borderRadius: 10 },
+            { id: "slot-3", index: 2, x: 804, y: 164, width: 340, height: 300, borderRadius: 10 },
+            { id: "slot-4", index: 3, x: 56, y: 492, width: 340, height: 300, borderRadius: 10 },
+            { id: "slot-5", index: 4, x: 430, y: 492, width: 340, height: 300, borderRadius: 10 },
+            { id: "slot-6", index: 5, x: 804, y: 492, width: 340, height: 300, borderRadius: 10 },
+          ],
+          "#4ADE80",
+          3,
+          "#22C55E"
+        ),
+        { id: "l3x2-badge", type: "sticker", assetId: "badge:3X2 PHOTOBOX|#052E16|#4ADE80", zIndex: 12, x: 180, y: 54, width: 130, height: 56, visible: true },
+        { id: "l3x2-barcode", type: "shape", shapeKind: "barcode", zIndex: 11, x: 56, y: 822, width: 200, height: 42, visible: true, tintColor: "#DCFCE7", opacity: 0.9 },
+        { id: "l3x2-date", type: "date", zIndex: 11, x: 278, y: 832, width: 420, height: 24, visible: true, content: "NO SPOILERS // {{date}}", fontFamily: MONO, fontSize: 13, color: "#86EFAC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light" }),
+    },
+  },
+
+  // 41. OFFICIAL LOGO IG STORY 2-CUT
+  {
+    id: "doom-orig-logo-story-2cut",
+    slug: "doom-orig-logo-story-2cut",
+    title_id: "Avengers: Doomsday — Official Logo Story 2-Cut",
+    title_en: "Avengers: Doomsday — Official Logo Story 2-Cut",
+    description_id:
+      "\"Premiere Night.\" IG Story 9:16 dengan logo resmi AVENGERS DOOMSDAY di tengah, 2 slot foto atas-bawah, & perintilan badge.",
+    description_en:
+      "\"Premiere Night.\" 9:16 IG Story with the official AVENGERS DOOMSDAY logo centered between 2 photo slots & premiere badges.",
+    category: "ig_story",
+    theme: "dark",
+    popularity_score: 98,
+    is_featured: false,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-logo-story-2cut",
+      version: 1,
+      category: "ig_story",
+      theme: "dark",
+      canvas: { width: 1080, height: 1920, aspectRatio: "9:16", background: { type: "solid", value: "#000000" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 96, y: 180, width: 888, height: 560, borderRadius: 18, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 96, y: 1120, width: 888, height: 560, borderRadius: 18, filter: "cinematic" },
+      ],
+      layers: [
+        { id: "lst-seal", type: "sticker", assetId: DOOM_ART.arcaneRuneSeal, zIndex: -2, x: 290, y: 710, width: 500, height: 500, visible: true, opacity: 0.25 },
+        { id: "lst-logo", type: "sticker", assetId: "/templates/doom/doom-logo-official.jpg", zIndex: 10, x: 240, y: 760, width: 600, height: 340, visible: true },
+        ...cornerSparkles("lst", 1080, 1920, "#4ADE80", 28),
+        ...hookBanner("lst-hook", 240, 88, 600, 52, "rgba(5, 46, 22, 0.92)", "#4ADE80", "#F0FDF4", "OPENING NIGHT // IMAX EXPERIENCE", 17, MONO, 2.5),
+        { id: "lst-badge-1", type: "sticker", assetId: "badge:PREMIERE|#16A34A|#FFFFFF", zIndex: 12, x: 96, y: 1712, width: 130, height: 64, rotation: -3, visible: true },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 96, y: 180, width: 888, height: 560, borderRadius: 18 },
+            { id: "slot-2", index: 1, x: 96, y: 1120, width: 888, height: 560, borderRadius: 18 },
+          ],
+          "#4ADE80",
+          4,
+          "#22C55E"
+        ),
+        { id: "lst-date", type: "date", zIndex: 11, x: 300, y: 1730, width: 460, height: 32, visible: true, content: "★★★★★ // {{date}}", fontFamily: MONO, fontSize: 18, color: "#FDE047", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light" }),
+    },
+  },
+
+  // 42. MULTIVERSE BATTLE 4-CUT
+  {
+    id: "doom-orig-multiverse-4cut",
+    slug: "doom-orig-multiverse-4cut",
+    title_id: "Doomsday Multiverse — Battle 4-Cut",
+    title_en: "Doomsday Multiverse — Battle 4-Cut",
+    description_id:
+      "\"Multiverse collides.\" Ilustrasi epik Avengers, X-Men, Fantastic Four & Doom dengan 4 kotak foto, retikel HUD, & badge.",
+    description_en:
+      "\"Multiverse collides.\" Epic Avengers, X-Men, Fantastic Four & Doom battle art with 4 photo boxes, HUD reticle & badges.",
+    category: "photobox",
+    theme: "dark",
+    popularity_score: 98,
+    is_featured: true,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-multiverse-4cut",
+      version: 1,
+      category: "photobox",
+      theme: "dark",
+      canvas: { width: 1080, height: 1920, aspectRatio: "9:16", background: { type: "image", value: "/templates/doom/doom-multiverse-battle.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 52, y: 160, width: 290, height: 380, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 738, y: 160, width: 290, height: 380, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 52, y: 1340, width: 290, height: 380, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-4", index: 3, x: 738, y: 1340, width: 290, height: 380, borderRadius: 12, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("mv-4", 1080, 1920, "#38BDF8", 24),
+        ...hookBanner("mv-hook", 240, 68, 600, 52, "rgba(9, 9, 11, 0.9)", "#38BDF8", "#E0F2FE", "MULTIVERSE COLLIDES // DOOMSDAY", 16, MONO, 2.5),
+        { id: "mv-badge", type: "sticker", assetId: "badge:MULTIVERSE|#0C4A6E|#38BDF8", zIndex: 12, x: 52, y: 580, width: 130, height: 64, rotation: -4, visible: true },
+        { id: "mv-reticle", type: "sticker", assetId: DOOM_ART.ironArcReticle, zIndex: 11, x: 890, y: 560, width: 120, height: 120, visible: true, opacity: 0.75 },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 52, y: 160, width: 290, height: 380, borderRadius: 12 },
+            { id: "slot-2", index: 1, x: 738, y: 160, width: 290, height: 380, borderRadius: 12 },
+            { id: "slot-3", index: 2, x: 52, y: 1340, width: 290, height: 380, borderRadius: 12 },
+            { id: "slot-4", index: 3, x: 738, y: 1340, width: 290, height: 380, borderRadius: 12 },
+          ],
+          "#38BDF8",
+          4,
+          "#4ADE80"
+        ),
+        { id: "mv-barcode", type: "shape", shapeKind: "barcode", zIndex: 11, x: 52, y: 1764, width: 220, height: 48, visible: true, tintColor: "#E0F2FE", opacity: 0.9 },
+        { id: "mv-date", type: "date", zIndex: 11, x: 296, y: 1776, width: 420, height: 28, visible: true, content: "EARTH-616 // {{date}}", fontFamily: MONO, fontSize: 15, color: "#7DD3FC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light", style: "minimal" }),
+    },
+  },
+
+  // 43. MULTIVERSE BATTLE IG FEED 4:5 (4-CUT)
+  {
+    id: "doom-orig-multiverse-igfeed-4cut",
+    slug: "doom-orig-multiverse-igfeed-4cut",
+    title_id: "Doomsday Multiverse — IG Feed 4-Cut",
+    title_en: "Doomsday Multiverse — IG Feed 4-Cut",
+    description_id:
+      "\"Worlds collide.\" Grid 2x2 format IG Feed 4:5 di atas ilustrasi multiverse lengkap dengan crest & badge.",
+    description_en:
+      "\"Worlds collide.\" 4:5 IG Feed 2x2 grid over the multiverse battle art with Doom crest & badges.",
+    category: "ig_feed",
+    theme: "dark",
+    popularity_score: 96,
+    is_featured: false,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-multiverse-igfeed-4cut",
+      version: 1,
+      category: "ig_feed",
+      theme: "dark",
+      canvas: { width: 1080, height: 1350, aspectRatio: "4:5", background: { type: "image", value: "/templates/doom/doom-multiverse-battle.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 76, y: 150, width: 440, height: 480, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 564, y: 150, width: 440, height: 480, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 76, y: 666, width: 440, height: 480, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-4", index: 3, x: 564, y: 666, width: 440, height: 480, borderRadius: 12, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("mv-feed", 1080, 1350, "#38BDF8", 22),
+        ...hookBanner("mv-feed-hook", 240, 64, 600, 48, "rgba(9, 9, 11, 0.92)", "#38BDF8", "#E0F2FE", "WORLDS COLLIDE // DEC 16 FEED", 15, MONO, 2.5),
+        { id: "mv-feed-badge", type: "sticker", assetId: "badge:DOOMSDAY|#052E16|#4ADE80", zIndex: 12, x: 76, y: 1184, width: 130, height: 64, rotation: -3, visible: true },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 76, y: 150, width: 440, height: 480, borderRadius: 12 },
+            { id: "slot-2", index: 1, x: 564, y: 150, width: 440, height: 480, borderRadius: 12 },
+            { id: "slot-3", index: 2, x: 76, y: 666, width: 440, height: 480, borderRadius: 12 },
+            { id: "slot-4", index: 3, x: 564, y: 666, width: 440, height: 480, borderRadius: 12 },
+          ],
+          "#38BDF8",
+          4,
+          "#4ADE80"
+        ),
+        { id: "mv-feed-date", type: "date", zIndex: 11, x: 280, y: 1202, width: 420, height: 28, visible: true, content: "MULTIVERSE // {{date}}", fontFamily: MONO, fontSize: 15, color: "#7DD3FC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light", style: "minimal" }),
+    },
+  },
+
+  // 44. MULTIVERSE BATTLE TIKTOK STORY 3-CUT
+  {
+    id: "doom-orig-multiverse-tiktok-3cut",
+    slug: "doom-orig-multiverse-tiktok-3cut",
+    title_id: "Doomsday Multiverse — TikTok Story 3-Cut",
+    title_en: "Doomsday Multiverse — TikTok Story 3-Cut",
+    description_id:
+      "\"POV: Multiverse War.\" TikTok Story 9:16 dengan 3 kotak foto, segel rune, & stiker badge.",
+    description_en:
+      "\"POV: Multiverse War.\" 9:16 TikTok Story with 3 photo boxes, arcane rune seal & sticker badges.",
+    category: "tiktok_story",
+    theme: "dark",
+    popularity_score: 95,
+    is_featured: false,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-multiverse-tiktok-3cut",
+      version: 1,
+      category: "tiktok_story",
+      theme: "dark",
+      canvas: { width: 1080, height: 1920, aspectRatio: "9:16", background: { type: "image", value: "/templates/doom/doom-multiverse-battle.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 84, y: 200, width: 912, height: 440, borderRadius: 16, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 84, y: 680, width: 912, height: 440, borderRadius: 16, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 84, y: 1160, width: 912, height: 440, borderRadius: 16, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("mv-tt", 1080, 1920, "#38BDF8", 28),
+        ...hookBanner("mv-tt-hook", 220, 96, 640, 54, "rgba(9, 9, 11, 0.92)", "#38BDF8", "#E0F2FE", "POV: MULTIVERSE WAR // TIKTOK", 17, MONO, 2.5),
+        { id: "mv-tt-badge", type: "sticker", assetId: "badge:TEAM DOOM|#052E16|#4ADE80", zIndex: 12, x: 84, y: 1656, width: 140, height: 68, rotation: -3, visible: true },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 84, y: 200, width: 912, height: 440, borderRadius: 16 },
+            { id: "slot-2", index: 1, x: 84, y: 680, width: 912, height: 440, borderRadius: 16 },
+            { id: "slot-3", index: 2, x: 84, y: 1160, width: 912, height: 440, borderRadius: 16 },
+          ],
+          "#38BDF8",
+          4,
+          "#4ADE80"
+        ),
+        { id: "mv-tt-date", type: "date", zIndex: 11, x: 300, y: 1676, width: 440, height: 30, visible: true, content: "DOOMSDAY // {{date}}", fontFamily: MONO, fontSize: 17, color: "#7DD3FC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light", style: "minimal" }),
+    },
+  },
+
+  // 45. WHITE EDITORIAL "HELL ANSWERS TO ME" 4-CUT
+  {
+    id: "doom-orig-white-4cut",
+    slug: "doom-orig-white-4cut",
+    title_id: "Doom Original — White Editorial 4-Cut",
+    title_en: "Doom Original — White Editorial 4-Cut",
+    description_id:
+      "\"Hell answers to me.\" Poster putih bersih DOCTOR DOOM dengan 4 kotak foto mengapit kiri-kanan, badge I AM DOOM, & barcode.",
+    description_en:
+      "\"Hell answers to me.\" Clean white DOCTOR DOOM editorial poster with 4 flanking photo boxes, I AM DOOM badge & barcode.",
+    category: "photobox",
+    theme: "editorial",
+    popularity_score: 99,
+    is_featured: true,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-white-4cut",
+      version: 1,
+      category: "photobox",
+      theme: "editorial",
+      canvas: { width: 1080, height: 1350, aspectRatio: "4:5", background: { type: "image", value: "/templates/doom/doom-white-editorial.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 44, y: 130, width: 260, height: 340, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 776, y: 130, width: 260, height: 340, borderRadius: 10, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 44, y: 740, width: 260, height: 340, borderRadius: 10, filter: "bw" },
+        { id: "slot-4", index: 3, x: 776, y: 740, width: 260, height: 340, borderRadius: 10, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("wh-4", 1080, 1350, "#14532D", 20),
+        ...hookBanner("wh-hook", 44, 48, 420, 46, "#18181B", "#22C55E", "#F0FDF4", "HELL ANSWERS TO ME // 4-CUT", 14, MONO, 2),
+        { id: "wh-badge", type: "sticker", assetId: "badge:I AM DOOM|#14532D|#FFFFFF", zIndex: 12, x: 840, y: 42, width: 120, height: 62, rotation: 5, visible: true },
+        { id: "wh-seal", type: "sticker", assetId: DOOM_ART.arcaneRuneSeal, zIndex: 11, x: 820, y: 540, width: 150, height: 150, visible: true, opacity: 0.7 },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 44, y: 130, width: 260, height: 340, borderRadius: 10 },
+            { id: "slot-2", index: 1, x: 776, y: 130, width: 260, height: 340, borderRadius: 10 },
+            { id: "slot-3", index: 2, x: 44, y: 740, width: 260, height: 340, borderRadius: 10 },
+            { id: "slot-4", index: 3, x: 776, y: 740, width: 260, height: 340, borderRadius: 10 },
+          ],
+          "#18181B",
+          4,
+          "#16A34A"
+        ),
+        { id: "wh-barcode", type: "shape", shapeKind: "barcode", zIndex: 11, x: 44, y: 1130, width: 200, height: 42, visible: true, tintColor: "#18181B", opacity: 0.85 },
+        { id: "wh-date", type: "date", zIndex: 11, x: 44, y: 1188, width: 260, height: 24, visible: true, content: "LATVERIA // {{date}}", fontFamily: MONO, fontSize: 13, color: "#14532D", align: "left", letterSpacing: 1.5 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "dark", style: "minimal" }),
+    },
+  },
+
+  // 46. WHITE EDITORIAL POLAROID 2-CUT
+  {
+    id: "doom-orig-white-polaroid-2cut",
+    slug: "doom-orig-white-polaroid-2cut",
+    title_id: "Doom Original — White Polaroid 2-Cut",
+    title_en: "Doom Original — White Polaroid 2-Cut",
+    description_id:
+      "\"For I am Doom.\" Dua kartu Polaroid miring di atas poster putih DOOM, lengkap dengan segel rune & badge SOVEREIGN.",
+    description_en:
+      "\"For I am Doom.\" Two tilted Polaroid prints on the white DOOM editorial poster with rune seal & SOVEREIGN badge.",
+    category: "polaroid",
+    theme: "editorial",
+    popularity_score: 97,
+    is_featured: true,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-white-polaroid-2cut",
+      version: 1,
+      category: "polaroid",
+      theme: "editorial",
+      canvas: { width: 1080, height: 1350, aspectRatio: "4:5", background: { type: "image", value: "/templates/doom/doom-white-editorial.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 60, y: 420, width: 280, height: 310, rotation: -4, borderRadius: 4, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 740, y: 420, width: 280, height: 310, rotation: 4, borderRadius: 4, filter: "cinematic" },
+      ],
+      layers: [
+        { id: "wp-card-1", type: "shape", shapeKind: "rect", zIndex: -1, x: 44, y: 404, width: 312, height: 396, rotation: -4, borderRadius: 6, visible: true, tintColor: "#FFFFFF", strokeColor: "#18181B", strokeWidth: 2.5 },
+        { id: "wp-card-2", type: "shape", shapeKind: "rect", zIndex: -1, x: 724, y: 404, width: 312, height: 396, rotation: 4, borderRadius: 6, visible: true, tintColor: "#FFFFFF", strokeColor: "#18181B", strokeWidth: 2.5 },
+        ...cornerSparkles("wh-pol", 1080, 1350, "#14532D", 22),
+        { id: "wh-pol-badge", type: "sticker", assetId: "badge:SOVEREIGN|#18181B|#4ADE80", zIndex: 12, x: 44, y: 48, width: 130, height: 64, rotation: -4, visible: true },
+        { id: "wh-pol-cap1", type: "text", zIndex: 10, x: 60, y: 748, width: 280, height: 30, rotation: -4, visible: true, content: "FOR I AM DOOM", fontFamily: MONO, fontSize: 14, color: "#18181B", align: "center", letterSpacing: 2 },
+        { id: "wh-pol-cap2", type: "date", zIndex: 10, x: 740, y: 748, width: 280, height: 30, rotation: 4, visible: true, content: "DEC 16 // {{date}}", fontFamily: MONO, fontSize: 13, color: "#14532D", align: "center", letterSpacing: 1.5 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "dark", style: "minimal" }),
+    },
+  },
+
+  // 47. WHITE EDITORIAL COLLAGE 3-CUT
+  {
+    id: "doom-orig-white-collage-3cut",
+    slug: "doom-orig-white-collage-3cut",
+    title_id: "Doom Original — White Collage 3-Cut",
+    title_en: "Doom Original — White Collage 3-Cut",
+    description_id:
+      "\"No mercy.\" Kolase 3 foto bersih di poster putih DOOM dengan emblem gauntlet, rune seal, & barcode.",
+    description_en:
+      "\"No mercy.\" Clean 3-shot collage on the white DOOM poster with gauntlet emblem, rune seal & barcode.",
+    category: "collage",
+    theme: "editorial",
+    popularity_score: 96,
+    is_featured: false,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-white-collage-3cut",
+      version: 1,
+      category: "collage",
+      theme: "editorial",
+      canvas: { width: 1080, height: 1620, aspectRatio: "2:3", background: { type: "image", value: "/templates/doom/doom-white-editorial.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 48, y: 160, width: 280, height: 420, borderRadius: 8, filter: "bw" },
+        { id: "slot-2", index: 1, x: 48, y: 630, width: 280, height: 420, borderRadius: 8, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 752, y: 630, width: 280, height: 420, borderRadius: 8, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("wh-col", 1080, 1620, "#14532D", 24),
+        { id: "wh-col-badge", type: "sticker", assetId: "badge:NO MERCY|#14532D|#FFFFFF", zIndex: 12, x: 760, y: 80, width: 130, height: 64, rotation: 5, visible: true },
+        { id: "wh-col-helm", type: "sticker", assetId: DOOM_ART.crushedHelmEmblem, zIndex: 11, x: 800, y: 180, width: 180, height: 140, visible: true },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 48, y: 160, width: 280, height: 420, borderRadius: 8 },
+            { id: "slot-2", index: 1, x: 48, y: 630, width: 280, height: 420, borderRadius: 8 },
+            { id: "slot-3", index: 2, x: 752, y: 630, width: 280, height: 420, borderRadius: 8 },
+          ],
+          "#18181B",
+          4,
+          "#16A34A"
+        ),
+        { id: "wh-col-barcode", type: "shape", shapeKind: "barcode", zIndex: 11, x: 48, y: 1120, width: 220, height: 44, visible: true, tintColor: "#18181B", opacity: 0.85 },
+        { id: "wh-col-date", type: "date", zIndex: 11, x: 48, y: 1180, width: 280, height: 26, visible: true, content: "DOOMSDAY // {{date}}", fontFamily: MONO, fontSize: 14, color: "#14532D", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "dark", style: "minimal" }),
+    },
+  },
+
+  // 48. SPIDER-MAN X DOOM 4-CUT
+  {
+    id: "doom-orig-spiderman-4cut",
+    slug: "doom-orig-spiderman-4cut",
+    title_id: "Doomsday — Spider-Man x Doom 4-Cut",
+    title_en: "Doomsday — Spider-Man x Doom 4-Cut",
+    description_id:
+      "\"When the web meets Doom.\" Poster merah-hijau Spider-Man & Doctor Doom dengan 4 kotak foto, badge, & segel rune.",
+    description_en:
+      "\"When the web meets Doom.\" Crimson & emerald Spider-Man x Doctor Doom poster with 4 photo boxes, badges & rune seal.",
+    category: "photobox",
+    theme: "dark",
+    popularity_score: 99,
+    is_featured: true,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-spiderman-4cut",
+      version: 1,
+      category: "photobox",
+      theme: "dark",
+      canvas: { width: 1080, height: 1620, aspectRatio: "2:3", background: { type: "image", value: "/templates/doom/doom-spiderman-duo.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 48, y: 150, width: 280, height: 380, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 48, y: 560, width: 280, height: 380, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-3", index: 2, x: 752, y: 150, width: 280, height: 380, borderRadius: 12, filter: "cinematic" },
+        { id: "slot-4", index: 3, x: 752, y: 560, width: 280, height: 380, borderRadius: 12, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("sp-4", 1080, 1620, "#4ADE80", 22),
+        ...hookBanner("sp-hook", 240, 56, 600, 48, "rgba(9, 9, 11, 0.92)", "#EF4444", "#FEE2E2", "WHEN THE WEB MEETS DOOM // 4-CUT", 15, MONO, 2.5),
+        { id: "sp-badge-l", type: "sticker", assetId: "badge:SPIDEY|#991B1B|#FFFFFF", zIndex: 12, x: 56, y: 980, width: 110, height: 58, rotation: -4, visible: true },
+        { id: "sp-badge-r", type: "sticker", assetId: "badge:DOOM|#052E16|#4ADE80", zIndex: 12, x: 890, y: 980, width: 110, height: 58, rotation: 4, visible: true },
+        ...slotFrames(
+          [
+            { id: "slot-1", index: 0, x: 48, y: 150, width: 280, height: 380, borderRadius: 12 },
+            { id: "slot-2", index: 1, x: 48, y: 560, width: 280, height: 380, borderRadius: 12 },
+          ],
+          "#EF4444",
+          4,
+          "#FCA5A5"
+        ),
+        ...slotFrames(
+          [
+            { id: "slot-3", index: 2, x: 752, y: 150, width: 280, height: 380, borderRadius: 12 },
+            { id: "slot-4", index: 3, x: 752, y: 560, width: 280, height: 380, borderRadius: 12 },
+          ],
+          "#4ADE80",
+          4,
+          "#22C55E"
+        ),
+        { id: "sp-barcode", type: "shape", shapeKind: "barcode", zIndex: 11, x: 48, y: 1476, width: 210, height: 44, visible: true, tintColor: "#F8FAFC", opacity: 0.9 },
+        { id: "sp-date", type: "date", zIndex: 11, x: 280, y: 1488, width: 420, height: 26, visible: true, content: "DOOMSDAY // {{date}}", fontFamily: MONO, fontSize: 15, color: "#86EFAC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light", style: "minimal" }),
+    },
+  },
+
+  // 49. SPIDER-MAN X DOOM IG STORY 2-CUT
+  {
+    id: "doom-orig-spiderman-story-2cut",
+    slug: "doom-orig-spiderman-story-2cut",
+    title_id: "Doomsday — Spider-Man x Doom Story 2-Cut",
+    title_en: "Doomsday — Spider-Man x Doom Story 2-Cut",
+    description_id:
+      "\"Red vs Green.\" IG Story 9:16 Spider-Man & Doctor Doom dengan 2 kotak foto besar, rating ★★★★★, & badge.",
+    description_en:
+      "\"Red vs Green.\" 9:16 IG Story Spider-Man & Doctor Doom duo with 2 large photo boxes, ★★★★★ rating & badges.",
+    category: "ig_story",
+    theme: "dark",
+    popularity_score: 97,
+    is_featured: false,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-spiderman-story-2cut",
+      version: 1,
+      category: "ig_story",
+      theme: "dark",
+      canvas: { width: 1080, height: 1920, aspectRatio: "9:16", background: { type: "image", value: "/templates/doom/doom-spiderman-duo.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 64, y: 1020, width: 434, height: 560, borderRadius: 16, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 582, y: 1020, width: 434, height: 560, borderRadius: 16, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("sp-st", 1080, 1920, "#4ADE80", 26),
+        ...hookBanner("sp-st-hook", 240, 936, 600, 52, "rgba(9, 9, 11, 0.92)", "#4ADE80", "#F0FDF4", "RED VS GREEN // DOOMSDAY DUO", 16, MONO, 2.5),
+        { id: "sp-st-badge", type: "sticker", assetId: "badge:IMAX DUO|#991B1B|#FFFFFF", zIndex: 12, x: 64, y: 1620, width: 130, height: 64, rotation: -3, visible: true },
+        ...slotFrames([{ id: "slot-1", index: 0, x: 64, y: 1020, width: 434, height: 560, borderRadius: 16 }], "#EF4444", 4, "#FCA5A5"),
+        ...slotFrames([{ id: "slot-2", index: 1, x: 582, y: 1020, width: 434, height: 560, borderRadius: 16 }], "#4ADE80", 4, "#22C55E"),
+        { id: "sp-st-date", type: "date", zIndex: 11, x: 260, y: 1638, width: 460, height: 30, visible: true, content: "★★★★★ // {{date}}", fontFamily: MONO, fontSize: 18, color: "#FDE047", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "top-right", contrastMode: "light", style: "minimal" }),
+    },
+  },
+
+  // 50. SPIDER-MAN X DOOM IG FEED 1:1 (2-CUT)
+  {
+    id: "doom-orig-spiderman-igfeed-2cut",
+    slug: "doom-orig-spiderman-igfeed-2cut",
+    title_id: "Doomsday — Spider-Man x Doom Square 2-Cut",
+    title_en: "Doomsday — Spider-Man x Doom Square 2-Cut",
+    description_id:
+      "\"Square Legacy.\" Format 1:1 IG Feed Spider-Man & Doctor Doom dengan 2 kotak foto, rune seal, badge, & barcode.",
+    description_en:
+      "\"Square Legacy.\" 1:1 square IG Feed Spider-Man & Doctor Doom layout with 2 photo boxes, rune seal, badge & barcode.",
+    category: "ig_feed",
+    theme: "dark",
+    popularity_score: 96,
+    is_featured: false,
+    is_new: true,
+    added_at: ADDED_AT,
+    document: {
+      schemaVersion: "1.0",
+      templateId: "doom-orig-spiderman-igfeed-2cut",
+      version: 1,
+      category: "ig_feed",
+      theme: "dark",
+      canvas: { width: 1080, height: 1080, aspectRatio: "1:1", background: { type: "image", value: "/templates/doom/doom-spiderman-duo.jpg" } },
+      slots: [
+        { id: "slot-1", index: 0, x: 64, y: 420, width: 434, height: 434, borderRadius: 14, filter: "cinematic" },
+        { id: "slot-2", index: 1, x: 582, y: 420, width: 434, height: 434, borderRadius: 14, filter: "cinematic" },
+      ],
+      layers: [
+        ...cornerSparkles("sp-sq", 1080, 1080, "#4ADE80", 20),
+        ...hookBanner("sp-sq-hook", 240, 344, 600, 48, "rgba(9, 9, 11, 0.92)", "#4ADE80", "#F0FDF4", "SPIDER-MAN X DOOM // SQUARE", 15, MONO, 2.5),
+        { id: "sp-sq-badge", type: "sticker", assetId: "badge:DEC 16|#052E16|#4ADE80", zIndex: 12, x: 64, y: 890, width: 110, height: 56, rotation: -3, visible: true },
+        ...slotFrames([{ id: "slot-1", index: 0, x: 64, y: 420, width: 434, height: 434, borderRadius: 14 }], "#EF4444", 4, "#FCA5A5"),
+        ...slotFrames([{ id: "slot-2", index: 1, x: 582, y: 420, width: 434, height: 434, borderRadius: 14 }], "#4ADE80", 4, "#22C55E"),
+        { id: "sp-sq-barcode", type: "shape", shapeKind: "barcode", zIndex: 11, x: 240, y: 896, width: 200, height: 42, visible: true, tintColor: "#F8FAFC", opacity: 0.9 },
+        { id: "sp-sq-date", type: "date", zIndex: 11, x: 468, y: 906, width: 320, height: 26, visible: true, content: "{{date}}", fontFamily: MONO, fontSize: 15, color: "#86EFAC", align: "left", letterSpacing: 2 },
+      ],
+      watermark: enforceMandatoryWatermark({ placement: "bottom-right", contrastMode: "light", style: "minimal" }),
     },
   },
 ];
