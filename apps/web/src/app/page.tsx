@@ -24,6 +24,22 @@ import { getSampleSlotImages } from "@/lib/sample-photos";
 
 type HomeTab = "photobox" | "studio" | "galeri" | "doomsday";
 
+const DOOMSDAY_UNLOCK_MS = Date.parse("2026-12-16T00:00:00+07:00");
+
+function formatDoomsdayCountdown(nowMs: number, locale: string): string {
+  const diff = Math.max(0, DOOMSDAY_UNLOCK_MS - nowMs);
+  if (diff <= 0) return locale === "id" ? "SUDAH TERBUKA!" : "NOW OPEN!";
+  const totalSec = Math.floor(diff / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return locale === "id"
+    ? `${days}h ${pad(hours)}j ${pad(mins)}m ${pad(secs)}d`
+    : `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+}
+
 export default function HomePage() {
   const { locale, t } = useI18n();
   const { user, localProfile } = useAuth();
@@ -35,6 +51,14 @@ export default function HomePage() {
   const [guestName, setGuestName] = useState("");
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const doomCountdown = formatDoomsdayCountdown(nowMs, locale);
 
   useEffect(() => {
     setRecentProjects(getLocalProjects().slice(0, 8));
@@ -600,6 +624,9 @@ export default function HomePage() {
               </span>
               <span className="text-[11px] font-mono text-[#4ADE80]">
                 AVENGERS: DOOMSDAY • 50 TEMPLATES
+              </span>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#16A34A]/25 border border-[#4ADE80]/60 text-[#DCFCE7] text-[11px] font-mono font-bold">
+                ⏱ {doomCountdown}
               </span>
             </div>
             <h2 className="text-[16px] sm:text-[18px] font-extrabold tracking-tight text-white">
@@ -1182,10 +1209,15 @@ export default function HomePage() {
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-[15px] font-bold text-brand-text">
-                {locale === "id"
-                  ? "Avengers: Doomsday Collection • 16 Desember"
-                  : "Avengers: Doomsday Collection • December 16"}
+              <h2 className="text-[15px] font-bold text-brand-text flex flex-wrap items-center gap-2">
+                <span>
+                  {locale === "id"
+                    ? "Avengers: Doomsday Collection • 16 Desember"
+                    : "Avengers: Doomsday Collection • December 16"}
+                </span>
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#052E16] border border-[#22C55E]/70 text-[#4ADE80] text-[11px] font-mono font-bold">
+                  ⏱ {doomCountdown}
+                </span>
               </h2>
               <p className="text-[12px] text-brand-textMuted">
                 {locale === "id"

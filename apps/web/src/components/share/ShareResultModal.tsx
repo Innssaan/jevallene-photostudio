@@ -50,6 +50,21 @@ export function ShareResultModal({
   const [shareNotice, setShareNotice] = useState<string | null>(null);
   const [gifLoading, setGifLoading] = useState(false);
   const [gifDataUrl, setGifDataUrl] = useState<string | null>(null);
+  const [captionCopied, setCaptionCopied] = useState(false);
+
+  const doomsdayCaption = isId
+    ? "I survived Avengers: Doomsday — no spoilers, pure cinema. 🟢⚡ #AvengersDoomsday #JevallenePhotoStudio"
+    : "I survived Avengers: Doomsday — no spoilers, pure cinema. 🟢⚡ #AvengersDoomsday #JevallenePhotoStudio";
+
+  const handleCopyDoomCaption = async () => {
+    try {
+      await navigator.clipboard.writeText(doomsdayCaption);
+      setCaptionCopied(true);
+      setTimeout(() => setCaptionCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   const activeMediaUrl = gifDataUrl ?? previewDataUrl;
 
@@ -436,6 +451,26 @@ export function ShareResultModal({
               )}
             </div>
           )}
+        </div>
+
+        {/* 4. Caption Otomatis Doomsday (IG / TikTok) */}
+        <div className="rounded-2xl border border-[#22C55E]/50 bg-[#052E16]/35 p-3.5 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-brand-text">
+              {isId ? "4. Caption Siap Upload (IG / TikTok)" : "4. Ready-to-Post Caption (IG / TikTok)"}
+            </span>
+            <button
+              type="button"
+              onClick={() => void handleCopyDoomCaption()}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#22C55E] text-[#04130A] hover:bg-[#4ADE80] text-[11px] font-extrabold shrink-0"
+            >
+              {captionCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+              <span>{captionCopied ? (isId ? "Tersalin!" : "Copied!") : (isId ? "Salin Caption" : "Copy Caption")}</span>
+            </button>
+          </div>
+          <p className="text-[11px] text-brand-textMuted leading-relaxed select-all">
+            {doomsdayCaption}
+          </p>
         </div>
       </div>
     </div>

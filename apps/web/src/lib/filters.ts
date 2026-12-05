@@ -56,6 +56,18 @@ export const FILTER_PRESETS: FilterDefinition[] = [
     label_en: "Retro",
     cssFilter: "sepia(0.25) saturate(1.25) contrast(1.04) hue-rotate(-8deg)",
   },
+  {
+    id: "latverian",
+    label_id: "Latverian Emerald",
+    label_en: "Latverian Emerald",
+    cssFilter: "contrast(1.2) saturate(1.15) hue-rotate(8deg) brightness(0.92)",
+  },
+  {
+    id: "doomsday_imax",
+    label_id: "Doomsday IMAX",
+    label_en: "Doomsday IMAX",
+    cssFilter: "contrast(1.24) saturate(0.86) brightness(0.9) sepia(0.12)",
+  },
 ];
 
 export function getFilterCss(preset?: FilterPreset): string {

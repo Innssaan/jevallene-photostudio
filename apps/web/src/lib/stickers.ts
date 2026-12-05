@@ -2,6 +2,7 @@ import {
   CANVA_ART,
   CANVA_REF_ART,
   DOODLE_ART,
+  DOOM_ART,
   GROOVY_ART,
   VECTOR_STICKERS,
   type AssetLayer,
@@ -163,6 +164,18 @@ export const STICKER_PRESETS: StickerPreset[] = [
   { id: "binder-clip", category: "studio", label: "Binder Clip", assetId: VECTOR_STICKERS.binderClip, kind: "vector" },
   { id: "starburst", category: "studio", label: "Starburst", assetId: VECTOR_STICKERS.starburst, kind: "vector" },
   { id: "music-notes", category: "studio", label: "Music Notes", assetId: VECTOR_STICKERS.musicNotes, kind: "vector" },
+
+  // Avengers: Doomsday Sticker & Badge Pack
+  { id: "doom-mask-crest", category: "studio", label: "Doom Mask", assetId: DOOM_ART.doomMaskCrest, kind: "vector" },
+  { id: "doom-arcane-seal", category: "studio", label: "Arcane Seal", assetId: DOOM_ART.arcaneRuneSeal, kind: "vector" },
+  { id: "doom-iron-reticle", category: "studio", label: "Iron Reticle", assetId: DOOM_ART.ironArcReticle, kind: "vector" },
+  { id: "doom-crushed-helm", category: "studio", label: "Crushed Helm", assetId: DOOM_ART.crushedHelmEmblem, kind: "vector" },
+  { id: "badge-team-doom", category: "badges", label: "TEAM DOOM", assetId: "badge:TEAM DOOM|#052E16|#4ADE80", kind: "badge", bg: "#052E16", fg: "#4ADE80" },
+  { id: "badge-team-avengers", category: "badges", label: "TEAM AVENGERS", assetId: "badge:TEAM AVENGERS|#991B1B|#FFFFFF", kind: "badge", bg: "#991B1B", fg: "#FFFFFF" },
+  { id: "badge-no-spoilers", category: "badges", label: "NO SPOILERS", assetId: "badge:NO SPOILERS|#09090B|#FDE047", kind: "badge", bg: "#09090B", fg: "#FDE047" },
+  { id: "badge-survived-doomsday", category: "badges", label: "I SURVIVED DOOMSDAY", assetId: "badge:I SURVIVED DOOMSDAY|#16A34A|#FFFFFF", kind: "badge", bg: "#16A34A", fg: "#FFFFFF" },
+  { id: "badge-imax-3d", category: "badges", label: "IMAX 3D", assetId: "badge:IMAX 3D|#0C4A6E|#38BDF8", kind: "badge", bg: "#0C4A6E", fg: "#38BDF8" },
+  { id: "badge-5-stars", category: "badges", label: "★★★★★", assetId: "badge:★★★★★|#18181B|#FBBF24", kind: "badge", bg: "#18181B", fg: "#FBBF24" },
 ];
 
 const ASSET_LABELS: Array<[string, string, string]> = [
@@ -208,6 +221,10 @@ const ASSET_LABELS: Array<[string, string, string]> = [
   [CANVA_REF_ART.clapperboard, "Clapperboard", "Clapperboard"],
   [CANVA_REF_ART.cuteBunny, "Kelinci", "Bunny"],
   [CANVA_REF_ART.tornKraftPaper, "Kertas Kraft", "Kraft Paper"],
+  [DOOM_ART.doomMaskCrest, "Topeng Doom", "Doom Mask"],
+  [DOOM_ART.arcaneRuneSeal, "Segel Rune", "Arcane Seal"],
+  [DOOM_ART.ironArcReticle, "Retikel Iron", "Iron Reticle"],
+  [DOOM_ART.crushedHelmEmblem, "Gauntlet Doom", "Doom Gauntlet"],
 ];
 
 export function getLayerDisplayName(layer: TemplateLayer, locale: string): string {

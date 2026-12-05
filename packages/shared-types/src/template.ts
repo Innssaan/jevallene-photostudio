@@ -39,7 +39,9 @@ export type FilterPreset =
   | "bw"
   | "cinematic"
   | "retro"
-  | "aesthetic";
+  | "aesthetic"
+  | "latverian"
+  | "doomsday_imax";
 
 export interface CanvasBackground {
   type: "solid" | "gradient" | "image";

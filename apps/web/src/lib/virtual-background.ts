@@ -59,6 +59,24 @@ const UNIVERSE_BG_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
 </svg>
 `)}`;
 
+const DOOMSDAY_PORTAL_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="doomGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#064e3b" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#030706" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#030706"/>
+  <rect width="1280" height="720" fill="url(#doomGlow)"/>
+  <circle cx="640" cy="360" r="290" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="16 10" opacity="0.45"/>
+  <circle cx="640" cy="360" r="230" fill="none" stroke="#22c55e" stroke-width="2" opacity="0.35"/>
+  <polygon points="640,95 869,492 411,492" fill="none" stroke="#4ade80" stroke-width="2" opacity="0.28"/>
+  <polygon points="640,625 869,228 411,228" fill="none" stroke="#22c55e" stroke-width="2" opacity="0.28"/>
+</svg>
+`)}`;
+
 export const VIRTUAL_BG_PRESETS: VirtualBackgroundOption[] = [
   {
     id: "none",
@@ -148,6 +166,20 @@ export const VIRTUAL_BG_PRESETS: VirtualBackgroundOption[] = [
     label_en: "Sunset",
     mode: "gradient",
     value: "linear-gradient(135deg, #f97316 0%, #db2777 100%)",
+  },
+  {
+    id: "doomsday-portal",
+    label_id: "Portal Doomsday",
+    label_en: "Doomsday Portal",
+    mode: "image",
+    value: DOOMSDAY_PORTAL_SVG,
+  },
+  {
+    id: "doomsday-latveria",
+    label_id: "Takhta Latveria",
+    label_en: "Latveria Throne",
+    mode: "gradient",
+    value: "linear-gradient(180deg, #020604 0%, #06331d 55%, #09090b 100%)",
   },
 ];
 
