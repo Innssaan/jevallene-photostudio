@@ -17,6 +17,7 @@ import { POLKADOT_TEMPLATES } from "./polkadot-presets.js";
 import { BIRTHDAY_TEMPLATES } from "./birthday-presets.js";
 import { SPOTIFY_PLAYLIST_TEMPLATES } from "./spotify-presets.js";
 import { DOOM_TEMPLATES } from "./doom-presets.js";
+import { VIRAL_EDITORIAL_TEMPLATES } from "./editorial-viral-presets.js";
 
 const PLAYFAIR = "'Playfair Display', Georgia, serif";
 const SANS = "'Plus Jakarta Sans', system-ui, sans-serif";
@@ -2316,6 +2317,7 @@ export const BUILTIN_TEMPLATES: TemplatePreset[] = [
       }),
     },
   },
+  ...VIRAL_EDITORIAL_TEMPLATES,
   ...DOOM_TEMPLATES,
   ...SOCIAL_POLAROID_TEMPLATES,
   ...POLKADOT_TEMPLATES,
