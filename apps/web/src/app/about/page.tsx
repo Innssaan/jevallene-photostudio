@@ -45,10 +45,10 @@ export default function AboutPage() {
   }, []);
 
   const categories: { id: FeedbackCategory; label: string; color: string }[] = [
-    { id: "feature", label: isId ? "Saran Fitur" : "Feature Idea", color: "bg-[#D2F159]" },
-    { id: "ui", label: isId ? "Tampilan UI" : "UI / Design", color: "bg-[#38D1BF]" },
+    { id: "feature", label: isId ? "Saran Fitur" : "Feature Idea", color: "bg-[#FFB3D1]" },
+    { id: "ui", label: isId ? "Tampilan UI" : "UI / Design", color: "bg-[#BCA7FF]" },
     { id: "bug", label: isId ? "Lapor Bug" : "Bug Report", color: "bg-[#FF9EB5]" },
-    { id: "other", label: isId ? "Lainnya" : "Other", color: "bg-[#FFD166]" },
+    { id: "other", label: isId ? "Lainnya" : "Other", color: "bg-[#FFD3A8]" },
   ];
 
   const categoryLabel = categories.find((c) => c.id === category)?.label ?? category;
@@ -326,7 +326,7 @@ export default function AboutPage() {
                 href="https://innssaan.my.id/#kontak"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#A0B0E8] text-[#111827] text-xs font-bold hover:bg-[#8FA2E3] ps-sticky-btn"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#BCA7FF] text-[#111827] text-xs font-bold hover:bg-[#A98FFF] ps-sticky-btn"
               >
                 <span>{isId ? "Kontak Innssaan" : "Contact Innssaan"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ export default function AboutPage() {
                   aria-label={`${star} star`}
                   className={`w-9 h-9 rounded-xl flex items-center justify-center ps-sticky-btn ${
                     star <= rating
-                      ? "bg-[#FFD166] text-[#111827]"
+                      ? "bg-[#FFD3A8] text-[#111827]"
                       : "bg-brand-surfaceMuted text-brand-textMuted"
                   }`}
                 >
@@ -431,7 +431,7 @@ export default function AboutPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={isId ? "Contoh: Bestie / Raka" : "e.g. Bestie / Alex"}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-bg text-sm sm:text-xs text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#38D1BF]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-bg text-sm sm:text-xs text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#BCA7FF]"
               />
             </div>
             <div className="space-y-1.5">
@@ -444,7 +444,7 @@ export default function AboutPage() {
                 value={senderEmail}
                 onChange={(e) => setSenderEmail(e.target.value)}
                 placeholder={isId ? "emailkamu@gmail.com" : "you@email.com"}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-bg text-sm sm:text-xs text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#38D1BF]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-bg text-sm sm:text-xs text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#BCA7FF]"
               />
             </div>
           </div>
@@ -465,7 +465,7 @@ export default function AboutPage() {
                 ? "Tulis kritik, saran fitur baru, atau kendala yang kamu temui saat memakai web ini..."
                 : "Write your feedback, feature ideas, or issues you encountered..."
             }
-            className="w-full px-3.5 py-2.5 rounded-2xl border border-brand-border bg-brand-bg text-xs text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#38D1BF] resize-y"
+            className="w-full px-3.5 py-2.5 rounded-2xl border border-brand-border bg-brand-bg text-xs text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#BCA7FF] resize-y"
           />
         </div>
 
@@ -475,7 +475,7 @@ export default function AboutPage() {
             type="button"
             disabled={!message.trim() || isSendingEmail}
             onClick={() => void handleSendEmail()}
-            className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-xs font-bold disabled:opacity-45 ps-sticky-btn"
+            className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold disabled:opacity-45 ps-sticky-btn"
           >
             {isSendingEmail ? (
               <>
@@ -493,7 +493,7 @@ export default function AboutPage() {
             type="button"
             disabled={!message.trim() || isSendingEmail}
             onClick={handleSendWhatsApp}
-            className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#D2F159] text-[#111827] hover:bg-[#C3E544] text-xs font-bold disabled:opacity-45 ps-sticky-btn"
+            className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFB3D1] text-[#111827] hover:bg-[#FF9CC2] text-xs font-bold disabled:opacity-45 ps-sticky-btn"
           >
             <Send className="w-3.5 h-3.5" />
             <span>{isId ? "Kirim via WhatsApp" : "Send via WhatsApp"}</span>

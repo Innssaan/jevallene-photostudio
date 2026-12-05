@@ -239,7 +239,7 @@ export function LiveCameraVirtualBgModal({
                 type="button"
                 disabled={cameraError}
                 onClick={handleCapture}
-                className="ml-auto inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#D2F159] text-[#111827] hover:bg-[#C3E544] text-xs font-bold disabled:opacity-45 transition-colors"
+                className="ml-auto inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#FFB3D1] text-[#111827] hover:bg-[#FF9CC2] text-xs font-bold disabled:opacity-45 transition-colors"
               >
                 <Camera className="w-4 h-4" />
                 <span>{locale === "id" ? "Ambil Foto ke Editor" : "Capture to Editor"}</span>

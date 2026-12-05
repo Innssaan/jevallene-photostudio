@@ -5,30 +5,30 @@
 /*
  * Design tokens — wondr by BNI authentic palette & typography
  * Crisp white canvas #FFFFFF / #F8FAFC, Plus Jakarta Sans UI typography,
- * Mint-Teal #38D1BF CTA, Electric Lime #D2F159 active pills, Orange #F46B22 hero.
+ * Mint-Teal #BCA7FF CTA, Electric Lime #FFB3D1 active pills, Orange #F0689B hero.
  */
 :root {
-  --ps-bg: #f8fafc;
+  --ps-bg: #fbf8ff;
   --ps-surface: #ffffff;
-  --ps-surface-muted: #f1f5f9;
-  --ps-border: #e2e8f0;
+  --ps-surface-muted: #f3eefc;
+  --ps-border: #e8e0f5;
   --ps-border-strong: #cbd5e1;
   --ps-text: #111827;
   --ps-text-muted: #64748b;
   --ps-faint: #94a3b8;
-  --ps-glow: rgba(92, 210, 192, 0.25);
-  --ps-accent: #38d1bf;
-  --ps-on-accent: #111827;
-  --ps-accent-soft: #e0f7f3;
+  --ps-glow: rgba(124, 92, 230, 0.25);
+  --ps-accent: #6d4fd6;
+  --ps-on-accent: #ffffff;
+  --ps-accent-soft: #efe9ff;
   --ps-shadow: rgba(17, 24, 39, 0.04);
 
   /* Global studio feature tile & logo palette */
-  --ps-tile-home: #d2f159;
-  --ps-tile-photobooth: #88d9ce;
-  --ps-tile-templates: #fa7b38;
-  --ps-tile-editor: #a0b0e8;
-  --ps-tile-gallery: #d2f159;
-  --ps-tile-timeline: #ffd166;
+  --ps-tile-home: #FFB3D1;
+  --ps-tile-photobooth: #BCA7FF;
+  --ps-tile-templates: #F0689B;
+  --ps-tile-editor: #BCA7FF;
+  --ps-tile-gallery: #FFB3D1;
+  --ps-tile-timeline: #FFD3A8;
   --ps-tile-favorites: #ff9eb5;
   --ps-tile-insta360: #ff9eb5;
   --ps-tile-settings: #e2e8f0;
@@ -37,18 +37,18 @@
 }
 
 .dark {
-  --ps-bg: #0c0f14;
-  --ps-surface: #141922;
-  --ps-surface-muted: #1d2430;
-  --ps-border: #262f3d;
-  --ps-border-strong: #364254;
+  --ps-bg: #110e1a;
+  --ps-surface: #1a1626;
+  --ps-surface-muted: #251f35;
+  --ps-border: #322a47;
+  --ps-border-strong: #453b60;
   --ps-text: #f8fafc;
   --ps-text-muted: #94a3b8;
   --ps-faint: #64748b;
-  --ps-glow: rgba(255, 107, 0, 0.2);
-  --ps-accent: #ff7a1a;
-  --ps-on-accent: #ffffff;
-  --ps-accent-soft: rgba(255, 107, 0, 0.16);
+  --ps-glow: rgba(188, 167, 255, 0.2);
+  --ps-accent: #bca7ff;
+  --ps-on-accent: #111827;
+  --ps-accent-soft: rgba(188, 167, 255, 0.18);
   --ps-shadow: rgba(0, 0, 0, 0.35);
   --ps-sticky-ink: rgba(248, 250, 252, 0.22);
   --ps-sticky-stack: rgba(0, 0, 0, 0.45);

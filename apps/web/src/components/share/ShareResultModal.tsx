@@ -219,9 +219,9 @@ export function ShareResultModal({
           <div className="grid grid-cols-3 gap-2">
             {(
               [
-                { id: "png", label: "PNG", cls: "bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1]" },
-                { id: "jpeg", label: "JPG", cls: "bg-[#A0B0E8] text-[#111827] hover:bg-[#8FA2E3]" },
-                { id: "webp", label: "WebP", cls: "bg-[#FFD166] text-[#111827] hover:bg-[#F7C348]" },
+                { id: "png", label: "PNG", cls: "bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF]" },
+                { id: "jpeg", label: "JPG", cls: "bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF]" },
+                { id: "webp", label: "WebP", cls: "bg-[#FFD3A8] text-[#111827] hover:bg-[#FFC48A]" },
               ] as const
             ).map((fmt) => (
               <button
@@ -314,12 +314,12 @@ export function ShareResultModal({
                 </>
               ) : gifDataUrl ? (
                 <>
-                  <Download className="w-4 h-4 text-[#38D1BF]" />
+                  <Download className="w-4 h-4 text-brand-accent" />
                   <span>{isId ? "Unduh GIF Boomerang" : "Download Boomerang GIF"}</span>
                 </>
               ) : (
                 <>
-                  <Film className="w-4 h-4 text-[#FA7B38]" />
+                  <Film className="w-4 h-4 text-[#F0689B]" />
                   <span>{isId ? "Buat & Preview GIF Boomerang Strip" : "Create Boomerang GIF Strip"}</span>
                 </>
               )}
@@ -340,7 +340,7 @@ export function ShareResultModal({
             type="button"
             disabled={cloudSaving}
             onClick={() => void handleUploadCloud()}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#D2F159] text-[#111827] text-xs font-bold ps-sticky-btn disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#FFB3D1] text-[#111827] text-xs font-bold ps-sticky-btn disabled:opacity-50"
           >
             {cloudSaving ? (
               <>
@@ -410,7 +410,7 @@ export function ShareResultModal({
               <button
                 type="button"
                 onClick={() => void handleCopyLink()}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-[11px] font-bold shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-[11px] font-bold shrink-0"
               >
                 {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 <span>{copied ? (isId ? "Tersalin" : "Copied") : (isId ? "Salin" : "Copy")}</span>

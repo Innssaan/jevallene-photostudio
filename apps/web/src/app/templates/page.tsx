@@ -6,9 +6,9 @@ import { useSearchParams } from "next/navigation";
 import {
   Camera,
   Heart,
+  ImagePlus,
   Lock,
   Search,
-  SlidersHorizontal,
   Sparkles,
   X,
 } from "lucide-react";
@@ -203,7 +203,7 @@ function TemplatesLibraryContent() {
               onClick={() => setSortBy(tab.id)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium ${
                 sortBy === tab.id
-                  ? "bg-[#D2F159] text-[#111827] font-bold ps-sticky-btn"
+                  ? "bg-[#FFB3D1] text-[#111827] font-bold ps-sticky-btn"
                   : "border-[1.5px] border-transparent text-brand-textMuted hover:text-brand-text"
               }`}
             >
@@ -234,7 +234,7 @@ function TemplatesLibraryContent() {
               onClick={() => setCategory(cat.id)}
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                 category === cat.id
-                  ? "bg-[#38D1BF] text-[#111827] font-bold ps-sticky-btn"
+                  ? "bg-[#BCA7FF] text-[#111827] font-bold ps-sticky-btn"
                   : "bg-brand-surfaceMuted/50 border border-brand-border text-brand-textMuted hover:text-brand-text"
               }`}
             >
@@ -251,7 +251,7 @@ function TemplatesLibraryContent() {
         </div>
       ) : (
         <>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {visibleTemplates.map((tpl) => {
             const isFav = favorites.includes(tpl.id);
             const title = locale === "id" ? tpl.title_id : tpl.title_en;
@@ -274,12 +274,12 @@ function TemplatesLibraryContent() {
                   locked ? "cursor-not-allowed opacity-90" : "cursor-pointer nb-box-interactive"
                 }`}
               >
-                <div className="bg-brand-surfaceMuted p-4 flex items-center justify-center relative h-[260px]">
+                <div className="bg-brand-surfaceMuted p-2.5 sm:p-4 flex items-center justify-center relative h-[230px] sm:h-[300px]">
                   <TemplateCanvasPreview
                     document={tpl.document}
                     slotImages={getSampleSlotImages(shotCount)}
                     scale={0.28}
-                    className={`max-h-[220px] max-w-full w-auto h-auto object-contain transition-transform ${
+                    className={`max-h-[205px] sm:max-h-[265px] max-w-full w-auto h-auto object-contain transition-transform ${
                       locked ? "blur-[2px] brightness-75" : "group-hover:scale-[1.03]"
                     }`}
                   />
@@ -344,21 +344,25 @@ function TemplatesLibraryContent() {
                       </span>
                     </button>
                   ) : (
-                    <Link
-                      href={`/photobox?template=${tpl.id}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        addLocalTimelineEntry({
-                          eventType: "template_used",
-                          title,
-                          templateId: tpl.id,
-                        });
-                      }}
-                      className="inline-flex items-center justify-center gap-1.5 w-full h-8 px-3 rounded-full bg-[#A0B0E8] text-[#111827] hover:bg-[#8FA2E3] text-[11px] font-bold whitespace-nowrap ps-sticky-btn"
-                    >
-                      <Camera className="w-3 h-3 shrink-0" strokeWidth={2.25} />
-                      <span className="truncate">{t.templates.useInPhotobox}</span>
-                    </Link>
+                    <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                      <Link
+                        href={`/editor?template=${tpl.id}`}
+                        onClick={() => addLocalTimelineEntry({ eventType: "template_used", title, templateId: tpl.id })}
+                        className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 h-10 px-2 rounded-full bg-[#FFB3D1] text-[#111827] text-xs font-bold whitespace-nowrap ps-sticky-btn"
+                      >
+                        <ImagePlus className="w-3.5 h-3.5 shrink-0" strokeWidth={2.25} />
+                        <span className="truncate">{locale === "id" ? "Isi Foto" : "Add Photos"}</span>
+                      </Link>
+                      <Link
+                        href={`/photobox?template=${tpl.id}`}
+                        onClick={() => addLocalTimelineEntry({ eventType: "template_used", title, templateId: tpl.id })}
+                        aria-label={t.templates.useInPhotobox}
+                        title={t.templates.useInPhotobox}
+                        className="shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-full bg-[#BCA7FF] text-[#111827] ps-sticky-btn"
+                      >
+                        <Camera className="w-4 h-4" strokeWidth={2.25} />
+                      </Link>
+                    </div>
                   )}
                 </div>
               </div>
@@ -408,7 +412,7 @@ function TemplatesLibraryContent() {
                   onClick={() => setShowSamplePhotos(true)}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
                     showSamplePhotos
-                      ? "bg-[#D2F159] text-[#111827] font-bold ps-sticky-btn"
+                      ? "bg-[#FFB3D1] text-[#111827] font-bold ps-sticky-btn"
                       : "text-brand-textMuted hover:text-brand-text"
                   }`}
                 >
@@ -419,15 +423,19 @@ function TemplatesLibraryContent() {
                   onClick={() => setShowSamplePhotos(false)}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
                     !showSamplePhotos
-                      ? "bg-[#D2F159] text-[#111827] font-bold ps-sticky-btn"
+                      ? "bg-[#FFB3D1] text-[#111827] font-bold ps-sticky-btn"
                       : "text-brand-textMuted hover:text-brand-text"
                   }`}
                 >
-                  {locale === "id" ? "Blueprint Slot" : "Layout Blueprint"}
+                  {locale === "id" ? "Slot Kosong" : "Empty Slots"}
                 </button>
               </div>
 
-              <div className="flex-1 flex items-center justify-center py-2">
+              <Link
+                href={`/editor?template=${selectedTemplate.id}`}
+                aria-label={locale === "id" ? "Ketuk bingkai untuk isi foto" : "Tap the frame to add photos"}
+                className="flex-1 flex flex-col items-center justify-center gap-2 py-2"
+              >
                 <TemplateCanvasPreview
                   document={modalDocument}
                   slotImages={
@@ -437,9 +445,12 @@ function TemplatesLibraryContent() {
                   }
                   overrideFilter={previewFilter}
                   scale={0.42}
-                  className="max-h-[430px] w-auto shadow-lg"
+                  className="max-h-[360px] md:max-h-[430px] w-auto shadow-lg"
                 />
-              </div>
+                <span className="text-xs font-bold text-brand-textMuted">
+                  {locale === "id" ? "Ketuk bingkai untuk isi foto" : "Tap the frame to add photos"}
+                </span>
+              </Link>
             </div>
 
             {/* Right: Detailed Specs & Live Preview Controls */}
@@ -459,34 +470,9 @@ function TemplatesLibraryContent() {
                   </p>
                 </div>
 
-                {/* Spec Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  <div className="rounded-xl bg-brand-surfaceMuted/80 border border-brand-border/60 p-2.5">
-                    <div className="text-[10px] uppercase text-brand-textMuted">Shots</div>
-                    <div className="font-semibold mt-0.5">
-                      {getSlotCount(modalDocument)} foto
-                      {modalDocument.slots.length > getSlotCount(modalDocument)
-                        ? ` (${modalDocument.slots.length}× print)`
-                        : ""}
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-brand-surfaceMuted/80 border border-brand-border/60 p-2.5">
-                    <div className="text-[10px] uppercase text-brand-textMuted">Canvas</div>
-                    <div className="font-semibold mt-0.5">
-                      {modalDocument.canvas.width}×{modalDocument.canvas.height}
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-brand-surfaceMuted/80 border border-brand-border/60 p-2.5">
-                    <div className="text-[10px] uppercase text-brand-textMuted">Ratio</div>
-                    <div className="font-semibold mt-0.5">{modalDocument.canvas.aspectRatio}</div>
-                  </div>
-                  <div className="rounded-xl bg-brand-surfaceMuted/80 border border-brand-border/60 p-2.5">
-                    <div className="text-[10px] uppercase text-brand-textMuted">Watermark</div>
-                    <div className="font-semibold mt-0.5 truncate">
-                      {modalDocument.watermark.style ?? "minimal"}
-                    </div>
-                  </div>
-                </div>
+                <p className="text-sm font-bold">
+                  {getSlotCount(modalDocument)} {t.templates.slots} · {modalDocument.canvas.aspectRatio}
+                </p>
 
                 {/* Live Filter Preview */}
                 <div className="space-y-1.5">
@@ -501,7 +487,7 @@ function TemplatesLibraryContent() {
                         onClick={() => setPreviewFilter(f.id)}
                         className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
                           previewFilter === f.id
-                            ? "bg-[#38D1BF] text-[#111827] font-bold ps-sticky-btn"
+                            ? "bg-[#BCA7FF] text-[#111827] font-bold ps-sticky-btn"
                             : "border border-brand-border bg-brand-bg text-brand-textMuted hover:text-brand-text"
                         }`}
                       >
@@ -511,23 +497,17 @@ function TemplatesLibraryContent() {
                   </div>
                 </div>
 
-                {/* Locked Watermark Info */}
-                <div className="rounded-xl border border-brand-border bg-brand-surfaceMuted/40 p-3 flex items-center justify-between gap-3">
-                  <div className="text-xs">
-                    <div className="font-semibold">Watermark: Jevallene</div>
-                    <div className="text-[11px] text-brand-textMuted">
-                      {modalDocument.watermark.placement} · {modalDocument.watermark.style ?? "minimal"}
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-border bg-brand-surface text-xs font-semibold text-brand-textMuted shrink-0">
-                    <Lock className="w-3.5 h-3.5 text-brand-accent" />
-                    <span>{locale === "id" ? "Terkunci" : "Locked"}</span>
-                  </span>
-                </div>
               </div>
 
               {/* Actions */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-brand-border">
+                <Link
+                  href={`/editor?template=${selectedTemplate.id}`}
+                  className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full bg-[#FFB3D1] text-[#111827] text-sm font-bold ps-sticky-btn"
+                >
+                  <ImagePlus className="w-4 h-4" />
+                  <span>{locale === "id" ? "Isi Foto Sendiri" : "Add My Photos"}</span>
+                </Link>
                 <Link
                   href={`/photobox?template=${selectedTemplate.id}`}
                   onClick={() => {
@@ -538,17 +518,10 @@ function TemplatesLibraryContent() {
                       templateId: selectedTemplate.id,
                     });
                   }}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#FFD166] text-[#111827] hover:bg-[#F7C348] text-sm font-bold ps-sticky-btn"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full bg-[#BCA7FF] text-[#111827] text-sm font-bold ps-sticky-btn"
                 >
                   <Camera className="w-4 h-4" />
                   <span>{t.templates.useInPhotobox}</span>
-                </Link>
-                <Link
-                  href={`/editor?template=${selectedTemplate.id}`}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-brand-surface text-sm font-medium hover:bg-brand-surfaceMuted ps-sticky-btn"
-                >
-                  <SlidersHorizontal className="w-4 h-4" />
-                  <span>{t.gallery.openEditor}</span>
                 </Link>
               </div>
             </div>

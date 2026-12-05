@@ -82,7 +82,7 @@ export function SplashScreen() {
 
         {/* Subtle launch progress bar */}
         <div className="mt-6 w-28 h-1 rounded-full bg-brand-surfaceMuted overflow-hidden">
-          <div className="h-full w-full origin-left bg-gradient-to-r from-[#D2F159] via-[#38D1BF] to-[#E5142A] animate-[splashProgress_1.05s_ease-out_forwards]" />
+          <div className="h-full w-full origin-left bg-gradient-to-r from-[#FFB3D1] via-[#BCA7FF] to-[#E5142A] animate-[splashProgress_1.05s_ease-out_forwards]" />
         </div>
       </div>
 
@@ -90,7 +90,7 @@ export function SplashScreen() {
       <div className="text-center">
         <p className="text-xs font-semibold text-brand-textMuted">
           © {new Date().getFullYear()} Jevallene by{" "}
-          <span className="text-[#D9621F] font-bold">Innssaan</span>
+          <span className="text-[#D6457F] font-bold">Innssaan</span>
         </p>
       </div>
     </div>

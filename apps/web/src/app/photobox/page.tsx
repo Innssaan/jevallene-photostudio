@@ -686,7 +686,7 @@ function PhotoboxStudioContent() {
                   }
                   className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition-colors ${
                     active
-                      ? "bg-[#D2F159] text-[#111827] ps-sticky-btn"
+                      ? "bg-[#FFB3D1] text-[#111827] ps-sticky-btn"
                       : "bg-brand-bg border border-brand-border text-brand-textMuted hover:text-brand-text"
                   }`}
                 >
@@ -813,7 +813,7 @@ function PhotoboxStudioContent() {
                 <button
                   type="button"
                   onClick={() => void startCamera(selectedDeviceId || undefined)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#A0B0E8] text-[#111827] hover:bg-[#8FA2E3] text-xs font-bold ps-sticky-btn"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>{t.photobox.retryCamera}</span>
@@ -892,7 +892,7 @@ function PhotoboxStudioContent() {
               <button
                 type="button"
                 onClick={() => setTimerSeconds((s) => (s === 0 ? 3 : s === 3 ? 5 : 0))}
-                className="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-full bg-[#FFD166] text-[11px] font-bold text-[#111827] hover:bg-[#F7C348] ps-sticky-btn shrink-0"
+                className="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-full bg-[#FFD3A8] text-[11px] font-bold text-[#111827] hover:bg-[#FFC48A] ps-sticky-btn shrink-0"
                 title={t.photobox.timerLabel}
                 aria-label={`${t.photobox.timerLabel}: ${timerSeconds}s`}
               >
@@ -903,8 +903,8 @@ function PhotoboxStudioContent() {
                 type="button"
                 onClick={() => setMirror((m) => !m)}
                 className={`inline-flex items-center justify-center w-8 h-8 rounded-full ps-sticky-btn shrink-0 ${mirror
-                  ? "bg-[#38D1BF] text-[#111827]"
-                  : "bg-[#CBECE7] text-[#111827]"
+                  ? "bg-[#BCA7FF] text-[#111827]"
+                  : "bg-[#EAE3FF] text-[#111827]"
                   }`}
                 title={t.photobox.mirrorLabel}
                 aria-label={t.photobox.mirrorLabel}
@@ -915,7 +915,7 @@ function PhotoboxStudioContent() {
                 <select
                   value={selectedDeviceId}
                   onChange={(e) => setSelectedDeviceId(e.target.value)}
-                  className="h-8 px-2.5 rounded-full bg-[#A0B0E8] text-[11px] font-bold text-[#111827] focus:outline-none max-w-[140px] sm:max-w-[190px] truncate ps-sticky-btn cursor-pointer"
+                  className="h-8 px-2.5 rounded-full bg-[#BCA7FF] text-[11px] font-bold text-[#111827] focus:outline-none max-w-[140px] sm:max-w-[190px] truncate ps-sticky-btn cursor-pointer"
                   aria-label="Camera device"
                 >
                   {devices.map((d, idx) => (
@@ -948,7 +948,7 @@ function PhotoboxStudioContent() {
               type="button"
               disabled={cameraError || countdown !== null}
               onClick={handleStartSession}
-              className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#D2F159] text-[#111827] hover:bg-[#C3E544] text-xs sm:text-sm font-extrabold disabled:opacity-45 ps-sticky-btn"
+              className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#FFB3D1] text-[#111827] hover:bg-[#FF9CC2] text-xs sm:text-sm font-extrabold disabled:opacity-45 ps-sticky-btn"
             >
               <Timer className="w-4 h-4 shrink-0" />
               <span className="truncate">
@@ -960,7 +960,7 @@ function PhotoboxStudioContent() {
               type="button"
               disabled={cameraError || countdown !== null}
               onClick={handleSingleCapture}
-              className="min-h-[46px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 sm:px-4 rounded-xl bg-[#38D1BF] text-[#111827] text-xs font-bold hover:bg-[#2AC3B1] disabled:opacity-45 ps-sticky-btn shrink-0"
+              className="min-h-[46px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 sm:px-4 rounded-xl bg-[#BCA7FF] text-[#111827] text-xs font-bold hover:bg-[#A98FFF] disabled:opacity-45 ps-sticky-btn shrink-0"
             >
               <Camera className="w-4 h-4 shrink-0" />
               <span>{t.photobox.captureNow}</span>
@@ -1116,7 +1116,7 @@ function PhotoboxStudioContent() {
                     setIsExporting(false);
                   }
                 }}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-xs font-bold disabled:opacity-50 ps-sticky-btn"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold disabled:opacity-50 ps-sticky-btn"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{locale === "id" ? (isExporting ? "Menyiapkan..." : "Save Hasil") : (isExporting ? "Preparing..." : "Save Result")}</span>
@@ -1125,7 +1125,7 @@ function PhotoboxStudioContent() {
               <button
                 type="button"
                 onClick={() => void handleOpenInEditor()}
-                className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#A0B0E8] text-[#111827] hover:bg-[#8FA2E3] text-xs font-bold ps-sticky-btn"
+                className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>{t.photobox.openInEditor}</span>
@@ -1148,7 +1148,7 @@ function PhotoboxStudioContent() {
       />
 
       {savedNotice && (
-        <div className="fixed bottom-24 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#D2F159] text-[#111827] text-xs font-bold ps-sticky-btn">
+        <div className="fixed bottom-24 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#FFB3D1] text-[#111827] text-xs font-bold ps-sticky-btn">
           <Check className="w-4 h-4 shrink-0" />
           <span>
             {locale === "id" ? "Disimpan ke Galeri & Linimasa!" : "Saved to Gallery & Timeline!"}

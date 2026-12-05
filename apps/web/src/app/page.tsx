@@ -95,7 +95,7 @@ export default function HomePage() {
       icon: Camera,
       isCustom: false,
       title: locale === "id" ? "Kamera Eksternal" : "External Camera",
-      bg: "#FFD166",
+      bg: "#FFD3A8",
       fg: "#111827",
       accent: "#FFFFFF",
     },
@@ -181,13 +181,13 @@ export default function HomePage() {
       id: "photobox",
       label: "Photobox",
       icon: Camera,
-      activeCls: "bg-[#38D1BF] text-[#111827] border-[#111827] shadow-[0_6px_18px_rgba(56,209,191,0.38)]",
+      activeCls: "bg-[#BCA7FF] text-[#111827] border-[#111827] shadow-[0_6px_18px_rgba(56,209,191,0.38)]",
     },
     {
       id: "studio",
       label: "Studio",
       icon: Sparkles,
-      activeCls: "bg-[#D2F159] text-[#111827] border-[#111827] shadow-[0_6px_18px_rgba(210,241,89,0.38)]",
+      activeCls: "bg-[#FFB3D1] text-[#111827] border-[#111827] shadow-[0_6px_18px_rgba(210,241,89,0.38)]",
     },
     {
       id: "galeri",
@@ -242,7 +242,7 @@ export default function HomePage() {
         </section>
 
         {/* GoPay-Style Primary Quick Action Card (Theme-Synced) */}
-        <section className="rounded-2xl p-3.5 bg-gradient-to-br from-[#D2F159] to-[#38D1BF] dark:from-[#1B2330] dark:to-[#141922] text-[#111827] dark:text-brand-text border border-brand-borderStrong ps-sticky-card">
+        <section className="rounded-2xl p-3.5 bg-gradient-to-br from-[#FFB3D1] to-[#BCA7FF] dark:from-[#1B2330] dark:to-[#141922] text-[#111827] dark:text-brand-text border border-brand-borderStrong ps-sticky-card">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-extrabold tracking-tight flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
@@ -457,12 +457,12 @@ export default function HomePage() {
                   value={nameDraft}
                   onChange={(e) => setNameDraft(e.target.value)}
                   placeholder={locale === "id" ? "Nama kamu..." : "Your name..."}
-                  className="h-7 px-2.5 rounded-full border border-brand-border bg-brand-surface text-[13px] font-semibold text-brand-text focus:outline-none focus:border-[#38D1BF] w-36"
+                  className="h-7 px-2.5 rounded-full border border-brand-border bg-brand-surface text-[13px] font-semibold text-brand-text focus:outline-none focus:border-[#BCA7FF] w-36"
                 />
                 <button
                   type="submit"
                   aria-label="Save name"
-                  className="w-7 h-7 rounded-full bg-[#D2F159] text-[#111827] flex items-center justify-center ps-sticky-btn"
+                  className="w-7 h-7 rounded-full bg-[#FFB3D1] text-[#111827] flex items-center justify-center ps-sticky-btn"
                 >
                   <Check className="w-3.5 h-3.5" />
                 </button>
@@ -503,13 +503,13 @@ export default function HomePage() {
             value={quickQuery}
             onChange={(e) => setQuickQuery(e.target.value)}
             placeholder={locale === "id" ? "Cari template..." : "Search templates..."}
-            className="w-full pl-9 pr-4 py-2 rounded-full bg-brand-surface border border-brand-border text-[13px] text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#38D1BF] transition-colors"
+            className="w-full pl-9 pr-4 py-2 rounded-full bg-brand-surface border border-brand-border text-[13px] text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#BCA7FF] transition-colors"
           />
         </form>
       </section>
 
       {/* Hero hook: headline, two actions, tappable example frames */}
-      <section aria-label="Mulai" className="rounded-3xl p-5 sm:p-7 bg-gradient-to-br from-[#D2F159] via-[#8BE6B2] to-[#38D1BF] text-[#111827] ps-sticky-card">
+      <section aria-label="Mulai" className="rounded-3xl p-5 sm:p-7 bg-gradient-to-br from-[#FFB3D1] via-[#E3B8F0] to-[#BCA7FF] text-[#111827] ps-sticky-card">
         <p className="text-[11px] font-extrabold tracking-[0.18em] uppercase opacity-70">
           {locale === "id" ? "Pilih frame favoritmu" : "Pick your favorite frame"}
         </p>
@@ -607,7 +607,7 @@ export default function HomePage() {
             </h2>
             <Link
               href="/editor"
-              className="text-[13px] font-semibold text-[#D9621F] hover:underline"
+              className="text-[13px] font-semibold text-[#D6457F] hover:underline"
             >
               {locale === "id" ? "Buka Editor" : "Open Editor"}
             </Link>
@@ -635,19 +635,19 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="h-24 rounded-xl bg-[#18191C] p-2 flex items-center justify-center gap-2 overflow-hidden">
-                <div className="w-14 h-14 rounded-lg border-2 border-[#D2F159] bg-white/10 grid grid-cols-3 grid-rows-3 shrink-0">
+                <div className="w-14 h-14 rounded-lg border-2 border-[#FFB3D1] bg-white/10 grid grid-cols-3 grid-rows-3 shrink-0">
                   <div className="border-r border-b border-white/20" />
                   <div className="border-r border-b border-white/20" />
                   <div className="border-b border-white/20" />
                   <div className="border-r border-b border-white/20" />
                   <div className="border-r border-b border-white/20 flex items-center justify-center">
-                    <div className="w-2 h-2 rounded-full bg-[#D2F159]" />
+                    <div className="w-2 h-2 rounded-full bg-[#FFB3D1]" />
                   </div>
                   <div className="border-b border-white/20" />
                 </div>
                 <div className="text-[10px] font-bold text-white/80 leading-tight">
                   <div>{locale === "id" ? "Geser & Zoom" : "Drag & Zoom"}</div>
-                  <div className="text-[#D2F159] text-[9px] mt-0.5">1:1 · 3:4 · 4:5</div>
+                  <div className="text-[#FFB3D1] text-[9px] mt-0.5">1:1 · 3:4 · 4:5</div>
                 </div>
               </div>
               <div className="flex items-center justify-between text-[11px] font-bold text-[#111827]">
@@ -701,7 +701,7 @@ export default function HomePage() {
             {/* Card 3: Impor Banyak Foto */}
             <Link
               href="/editor?import=1"
-              className="group rounded-2xl bg-[#CBECE7] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
+              className="group rounded-2xl bg-[#EAE3FF] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -722,7 +722,7 @@ export default function HomePage() {
                 {[1, 2, 3, 4].map((slot) => (
                   <div
                     key={slot}
-                    className="rounded-lg bg-[#38D1BF]/25 border border-[#111827]/20 flex items-center justify-center text-[10px] font-bold text-[#111827]"
+                    className="rounded-lg bg-[#BCA7FF]/25 border border-[#111827]/20 flex items-center justify-center text-[10px] font-bold text-[#111827]"
                   >
                     #{slot} ✓
                   </div>
@@ -781,7 +781,7 @@ export default function HomePage() {
             </h2>
             <Link
               href="/photobox"
-              className="text-[13px] font-semibold text-[#D9621F] hover:underline"
+              className="text-[13px] font-semibold text-[#D6457F] hover:underline"
             >
               {t.home.startPhotobox}
             </Link>
@@ -791,7 +791,7 @@ export default function HomePage() {
             {/* Card 1: Photobox 4-Cut */}
             <Link
               href={`/photobox?template=${encodeURIComponent(photoboxTemplates[0].id)}`}
-              className="group rounded-2xl bg-[#CBECE7] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
+              className="group rounded-2xl bg-[#EAE3FF] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -833,7 +833,7 @@ export default function HomePage() {
             {/* Card 2: GIF Boomerang */}
             <Link
               href="/photobox"
-              className="group rounded-2xl bg-[#D2F159] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
+              className="group rounded-2xl bg-[#FFB3D1] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -860,7 +860,7 @@ export default function HomePage() {
                   </span>
                 </div>
                 <div className="w-12 h-full rounded-lg bg-white/15 border border-white/20 flex items-center justify-center">
-                  <Film className="w-5 h-5 text-[#D2F159]" />
+                  <Film className="w-5 h-5 text-[#FFB3D1]" />
                 </div>
               </div>
               <div className="flex items-center justify-between text-[11px] font-bold text-[#111827]">
@@ -907,7 +907,7 @@ export default function HomePage() {
             {/* Card 4: Kamera Eksternal */}
             <Link
               href="/camera"
-              className="group rounded-2xl bg-[#FFD166] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
+              className="group rounded-2xl bg-[#FFD3A8] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -926,11 +926,11 @@ export default function HomePage() {
               </div>
               <div className="h-24 rounded-xl bg-[#111827] p-2.5 flex items-center justify-center gap-2.5">
                 <div className="w-12 h-12 rounded-full border-4 border-zinc-600 bg-zinc-900 flex items-center justify-center">
-                  <div className="w-5 h-5 rounded-full bg-[#38D1BF]/60 border border-white/40" />
+                  <div className="w-5 h-5 rounded-full bg-[#BCA7FF]/60 border border-white/40" />
                 </div>
                 <div className="text-[10px] font-bold text-white leading-tight">
                   <div>USB / HDMI</div>
-                  <div className="text-[#FFD166] text-[9px] mt-0.5">1080p Ready</div>
+                  <div className="text-[#FFD3A8] text-[9px] mt-0.5">1080p Ready</div>
                 </div>
               </div>
               <div className="flex items-center justify-between text-[11px] font-bold text-[#111827]">
@@ -951,7 +951,7 @@ export default function HomePage() {
             </h2>
             <Link
               href="/gallery"
-              className="text-[13px] font-semibold text-[#D9621F] hover:underline"
+              className="text-[13px] font-semibold text-[#D6457F] hover:underline"
             >
               {t.home.viewAll}
             </Link>
@@ -1003,7 +1003,7 @@ export default function HomePage() {
             {/* Card 2: Linimasa Aktivitas */}
             <Link
               href="/timeline"
-              className="group rounded-2xl bg-[#CBECE7] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
+              className="group rounded-2xl bg-[#EAE3FF] p-3.5 sm:p-4 flex flex-col justify-between gap-3 ps-sticky-card ps-scratch-surface"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -1026,7 +1026,7 @@ export default function HomePage() {
                   locale === "id" ? "Edit Strip 4-Cut" : "4-Cut Strip Edited",
                 ].map((ev) => (
                   <div key={ev} className="flex items-center gap-1.5 text-[10px] font-bold text-[#111827]">
-                    <span className="w-2 h-2 rounded-full bg-[#38D1BF] shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-[#BCA7FF] shrink-0" />
                     <span className="truncate">{ev}</span>
                   </div>
                 ))}
@@ -1095,7 +1095,7 @@ export default function HomePage() {
                 <QrCode className="w-12 h-12 text-[#111827]" />
                 <div className="text-[10px] font-bold text-[#111827] leading-tight">
                   <div>100 MB</div>
-                  <div className="text-[#D9621F] text-[9px] mt-0.5">PNG · GIF</div>
+                  <div className="text-[#D6457F] text-[9px] mt-0.5">PNG · GIF</div>
                 </div>
               </div>
               <div className="flex items-center justify-between text-[11px] font-bold text-[#111827]">
@@ -1125,7 +1125,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/templates?filter=birthday_special"
-              className="text-[13px] font-semibold text-[#D9621F] hover:underline shrink-0"
+              className="text-[13px] font-semibold text-[#D6457F] hover:underline shrink-0"
             >
               {locale === "id" ? "Lihat semua" : "View all"}
             </Link>
@@ -1200,7 +1200,7 @@ export default function HomePage() {
         <div
           className="lg:col-span-2 rounded-2xl p-5 sm:p-6 text-[#111827] flex flex-col justify-between min-h-[188px] ps-sticky-card ps-scratch-surface"
           style={{
-            background: "linear-gradient(135deg, #FF9F68 0%, #FA7B38 52%, #FF6B8B 100%)",
+            background: "linear-gradient(135deg, #FF9F68 0%, #F0689B 52%, #FF6B8B 100%)",
           }}
         >
           {/* Subtle camera viewfinder corner marks */}
@@ -1211,7 +1211,7 @@ export default function HomePage() {
 
           <div className="relative flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-[#111827] text-[11px] font-bold">
-              <Camera className="w-3.5 h-3.5 text-[#FA7B38]" />
+              <Camera className="w-3.5 h-3.5 text-[#F0689B]" />
               <span>Jevallene PhotoStudio</span>
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-[#111827]/15 text-[#111827] text-[11px] font-semibold">
@@ -1256,7 +1256,7 @@ export default function HomePage() {
             <span className="text-[11px] font-bold text-brand-textMuted uppercase tracking-wider">
               {locale === "id" ? "Live Frame & Fitur" : "Live Frame & Features"}
             </span>
-            <span className="text-[11px] font-semibold text-[#D9621F] flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-[#D6457F] flex items-center gap-1">
               <span>{locale === "id" ? "Geser" : "Swipe"}</span>
               <ArrowRight className="w-3 h-3" />
             </span>
@@ -1266,10 +1266,10 @@ export default function HomePage() {
             {/* Slide 1: Live Photostrip Preview Card */}
             <Link
               href={`/templates?id=${featuredTemplates[0].id}`}
-              className="snap-start shrink-0 w-[90%] sm:w-full group rounded-2xl bg-[#CBECE7] p-4 sm:p-5 flex items-center justify-between gap-4 min-h-[188px] ps-sticky-card ps-scratch-surface"
+              className="snap-start shrink-0 w-[90%] sm:w-full group rounded-2xl bg-[#EAE3FF] p-4 sm:p-5 flex items-center justify-between gap-4 min-h-[188px] ps-sticky-card ps-scratch-surface"
             >
               <div className="flex-1 min-w-0 space-y-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#D2F159] border border-[#111827] text-[#111827] text-[10px] font-bold uppercase tracking-wide whitespace-nowrap">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFB3D1] border border-[#111827] text-[#111827] text-[10px] font-bold uppercase tracking-wide whitespace-nowrap">
                   <Layers className="w-3 h-3 shrink-0" />
                   <span>Live Frame</span>
                 </span>
@@ -1301,15 +1301,15 @@ export default function HomePage() {
                   locale === "id"
                     ? "Jepret beruntun dengan timer, tirai virtual AI, lalu ubah jadi strip GIF bergerak!"
                     : "Auto-shoot with timer, AI curtains, and turn shots into a moving Boomerang GIF!",
-                bg: "bg-[#D2F159]",
+                bg: "bg-[#FFB3D1]",
                 preview: (
                   <div className="shrink-0 w-[84px] h-[140px] rounded-xl bg-[#111827] p-1.5 flex flex-col gap-1 justify-between shadow-sm">
                     <div className="flex items-center justify-between px-0.5">
-                      <span className="text-[7px] font-extrabold text-[#D2F159]">REC</span>
+                      <span className="text-[7px] font-extrabold text-[#FFB3D1]">REC</span>
                       <span className="px-1 rounded bg-[#FF9EB5] text-[#111827] text-[7px] font-black">GIF</span>
                     </div>
                     <div className="flex-1 rounded bg-white/15 border border-white/20 flex items-center justify-center">
-                      <Film className="w-4 h-4 text-[#D2F159]" />
+                      <Film className="w-4 h-4 text-[#FFB3D1]" />
                     </div>
                     <div className="flex-1 rounded bg-white/15 border border-white/20 flex items-center justify-center">
                       <Camera className="w-4 h-4 text-white/80" />
@@ -1329,19 +1329,19 @@ export default function HomePage() {
                 bg: "bg-[#E0E7FF]",
                 preview: (
                   <div className="shrink-0 w-[84px] h-[140px] rounded-xl bg-[#18191C] p-2 flex flex-col justify-between shadow-sm">
-                    <span className="text-[7px] font-bold text-[#38D1BF]">CROP 1:1</span>
-                    <div className="w-full aspect-square rounded-lg border-2 border-[#D2F159] bg-white/10 grid grid-cols-3 grid-rows-3 overflow-hidden">
+                    <span className="text-[7px] font-bold text-brand-accent">CROP 1:1</span>
+                    <div className="w-full aspect-square rounded-lg border-2 border-[#FFB3D1] bg-white/10 grid grid-cols-3 grid-rows-3 overflow-hidden">
                       <div className="border-r border-b border-white/20" />
                       <div className="border-r border-b border-white/20" />
                       <div className="border-b border-white/20" />
                       <div className="border-r border-b border-white/20" />
                       <div className="border-r border-b border-white/20 flex items-center justify-center">
-                        <div className="w-2 h-2 rounded-full bg-[#D2F159]" />
+                        <div className="w-2 h-2 rounded-full bg-[#FFB3D1]" />
                       </div>
                       <div className="border-b border-white/20" />
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
-                      <div className="w-2/3 h-full bg-[#D2F159]" />
+                      <div className="w-2/3 h-full bg-[#FFB3D1]" />
                     </div>
                   </div>
                 ),
@@ -1393,7 +1393,7 @@ export default function HomePage() {
                   locale === "id"
                     ? "Save Hasil langsung masuk Album & Linimasa, QR Code Cloud, atau bagikan ke WA/IG."
                     : "Auto-save to Album & Timeline, generate Cloud QR codes, or share directly.",
-                bg: "bg-[#CBECE7]",
+                bg: "bg-[#EAE3FF]",
                 preview: (
                   <div className="shrink-0 w-[84px] h-[140px] rounded-xl bg-white border border-[#111827]/15 p-2 flex flex-col items-center justify-between shadow-sm">
                     <Cloud className="w-5 h-5 text-[#0F766E]" />
@@ -1436,7 +1436,7 @@ export default function HomePage() {
       <footer className="pt-4 border-t border-brand-border/70 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-brand-textMuted">
         <span className="font-semibold text-brand-text">
           © {new Date().getFullYear()} Jevallene by{" "}
-          <span className="text-[#D9621F] font-bold">innssaan</span>
+          <span className="text-[#D6457F] font-bold">innssaan</span>
         </span>
         <span>
           {locale === "id"

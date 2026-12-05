@@ -714,7 +714,7 @@ function EditorContent() {
         </div>
 
         <div className="rounded-3xl bg-brand-surface nb-box p-10 text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#CBECE7] text-[#111827] flex items-center justify-center mx-auto ps-sticky-tile">
+          <div className="w-14 h-14 rounded-2xl bg-[#EAE3FF] text-[#111827] flex items-center justify-center mx-auto ps-sticky-tile">
             <SlidersHorizontal className="w-6 h-6" />
           </div>
           <div className="space-y-1 max-w-md mx-auto">
@@ -734,7 +734,7 @@ function EditorContent() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
               href="/photobox"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D2F159] text-[#111827] hover:bg-[#C3E544] text-xs font-bold ps-sticky-btn"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFB3D1] text-[#111827] hover:bg-[#FF9CC2] text-xs font-bold ps-sticky-btn"
             >
               <Camera className="w-4 h-4" />
               <span>{locale === "id" ? "Foto dari Photobox" : "Shoot from Photobox"}</span>
@@ -742,7 +742,7 @@ function EditorContent() {
             {hasAlbumData && (
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-xs font-bold ps-sticky-btn"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
               >
                 <FolderOpen className="w-4 h-4" />
                 <span>{locale === "id" ? "Edit dari Album" : "Edit from Album"}</span>
@@ -786,7 +786,7 @@ function EditorContent() {
             type="button"
             onClick={handleRedo}
             disabled={!canRedo}
-            className="w-10 h-10 sm:w-auto sm:h-9 sm:px-3 rounded-xl bg-[#CBECE7] text-[#111827] text-xs font-bold disabled:opacity-40 hover:bg-[#B2E2DB] inline-flex items-center justify-center gap-1.5 ps-sticky-btn"
+            className="w-10 h-10 sm:w-auto sm:h-9 sm:px-3 rounded-xl bg-[#EAE3FF] text-[#111827] text-xs font-bold disabled:opacity-40 hover:bg-[#B2E2DB] inline-flex items-center justify-center gap-1.5 ps-sticky-btn"
             title={`${t.editor.redo} (Ctrl+Y)`}
             aria-label={t.editor.redo}
           >
@@ -879,6 +879,42 @@ function EditorContent() {
               className="max-h-[560px] w-auto"
             />
             <div className="absolute inset-0">
+              {/* Normal mode: slots win the tap (big sticker boxes would swallow it). Edit mode: handles win. */}
+              {current.document.slots.map((slot, i) => {
+                const filled = Boolean(current.slotImages[slot.index]);
+                const label = `${filled ? (locale === "id" ? "Ganti foto" : "Replace photo") : locale === "id" ? "Tambah foto" : "Add photo"} ${slot.index + 1}`;
+                return (
+                  <label
+                    key={`slot-${i}`}
+                    style={{
+                      left: `${(slot.x / current.document.canvas.width) * 100}%`,
+                      top: `${(slot.y / current.document.canvas.height) * 100}%`,
+                      width: `${(slot.width / current.document.canvas.width) * 100}%`,
+                      height: `${(slot.height / current.document.canvas.height) * 100}%`,
+                      transform: slot.rotation ? `rotate(${slot.rotation}deg)` : undefined,
+                    }}
+                    className={`absolute ${isEditDragMode ? "" : "z-10"} cursor-pointer flex items-center justify-center rounded transition-colors focus-within:ring-2 focus-within:ring-brand-accent hover:ring-2 hover:ring-brand-accent ${
+                      filled ? "" : "bg-black/20 border-2 border-dashed border-white/80"
+                    }`}
+                  >
+                    {!filled && (
+                      <span className="w-9 h-9 max-w-[80%] max-h-[80%] rounded-full bg-white text-[#111827] flex items-center justify-center shadow-lg">
+                        <ImagePlus className="w-4 h-4" />
+                      </span>
+                    )}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      aria-label={label}
+                      className="sr-only"
+                      onChange={(e) => {
+                        handleSlotUpload(slot.index, e.target.files?.[0]);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                );
+              })}
               {current.document.layers
                 .filter(
                   (l) =>
@@ -931,8 +967,8 @@ function EditorContent() {
           </div>
           <p className="text-[11px] text-brand-textMuted mt-3">
             {locale === "id"
-              ? "Seret teks atau stiker langsung di kanvas untuk memindahkannya."
-              : "Drag text or stickers directly on the canvas to move them."}
+              ? "Ketuk kotak foto untuk menambah atau mengganti foto. Untuk memindahkan teks atau stiker, aktifkan Mode Edit / Geser."
+              : "Tap a photo slot to add or replace a photo. To move text or stickers, turn on Edit / Move Mode."}
           </p>
           <p className="text-[11px] text-brand-textMuted mt-1">{t.watermarkNote}</p>
         </div>
@@ -953,7 +989,7 @@ function EditorContent() {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[42px] py-2 px-2 rounded-xl text-xs font-medium transition-all ${activeTab === tab.id
-                  ? "bg-[#D2F159] text-[#111827] font-bold ps-sticky-btn"
+                  ? "bg-[#FFB3D1] text-[#111827] font-bold ps-sticky-btn"
                   : "border-[1.5px] border-transparent text-brand-textMuted hover:text-brand-text"
                   }`}
               >
@@ -974,7 +1010,7 @@ function EditorContent() {
                       type="button"
                       onClick={() => commitState((prev) => ({ ...prev, filter: f.id }))}
                       className={`py-1.5 px-2 rounded-lg text-[11px] font-medium transition-all ${current.filter === f.id
-                        ? "bg-[#38D1BF] text-[#111827] font-bold ps-sticky-btn"
+                        ? "bg-[#BCA7FF] text-[#111827] font-bold ps-sticky-btn"
                         : "border border-brand-border bg-brand-bg text-brand-textMuted hover:text-brand-text"
                         }`}
                     >
@@ -1041,7 +1077,7 @@ function EditorContent() {
                           }
                           className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition-colors ${
                             active
-                              ? "bg-[#D2F159] text-[#111827] ps-sticky-btn"
+                              ? "bg-[#FFB3D1] text-[#111827] ps-sticky-btn"
                               : "bg-brand-bg border border-brand-border text-brand-textMuted hover:text-brand-text"
                           }`}
                         >
@@ -1078,7 +1114,7 @@ function EditorContent() {
                 <button
                   type="button"
                   onClick={() => handleAddTextLayer(false)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D2F159] text-[#111827] text-xs font-bold ps-sticky-btn"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFB3D1] text-[#111827] text-xs font-bold ps-sticky-btn"
                 >
                   <Type className="w-3.5 h-3.5" />
                   <span>{t.editor.addText}</span>
@@ -1086,7 +1122,7 @@ function EditorContent() {
                 <button
                   type="button"
                   onClick={() => handleAddTextLayer(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFD166] text-[#111827] text-xs font-bold hover:bg-[#F7C348] ps-sticky-btn"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFD3A8] text-[#111827] text-xs font-bold hover:bg-[#FFC48A] ps-sticky-btn"
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{t.editor.addDate}</span>
@@ -1096,7 +1132,7 @@ function EditorContent() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="text-[11px] font-bold text-brand-textMuted flex items-center gap-1">
-                    <Smile className="w-3.5 h-3.5 text-[#FA7B38]" />
+                    <Smile className="w-3.5 h-3.5 text-[#F0689B]" />
                     <span>{t.editor.addSticker}</span>
                   </div>
                   <span className="text-[10px] font-semibold text-brand-textMuted">
@@ -1106,7 +1142,7 @@ function EditorContent() {
 
                 {/* Upload Custom Logo / Sticker PNG */}
                 <label className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-dashed border-brand-border bg-brand-bg text-[11px] font-semibold hover:border-brand-accent cursor-pointer transition-colors">
-                  <ImagePlus className="w-3.5 h-3.5 text-[#38D1BF]" />
+                  <ImagePlus className="w-3.5 h-3.5 text-brand-accent" />
                   <span>{locale === "id" ? "Upload Logo / Stiker Bebas" : "Upload Custom Logo / Sticker"}</span>
                   <input
                     type="file"
@@ -1144,7 +1180,7 @@ function EditorContent() {
                       onClick={() => setStickerCategory(cat.id)}
                       className={`px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap border transition-colors ${
                         stickerCategory === cat.id
-                          ? "bg-[#D2F159] text-[#111827] border-[#111827]"
+                          ? "bg-[#FFB3D1] text-[#111827] border-[#111827]"
                           : "border-brand-border bg-brand-bg text-brand-textMuted hover:text-brand-text"
                       }`}
                     >
@@ -1317,7 +1353,7 @@ function EditorContent() {
                                 onClick={() => updateLayer(selectedLayer.id, { align: al })}
                                 className={`py-1.5 rounded-lg border text-[11px] font-medium capitalize ${
                                   selectedLayer.align === al
-                                    ? "bg-[#38D1BF] text-[#111827] border-[#38D1BF] font-bold"
+                                    ? "bg-[#BCA7FF] text-[#111827] border-[#BCA7FF] font-bold"
                                     : "border-brand-border bg-brand-bg"
                                 }`}
                               >
@@ -1476,7 +1512,7 @@ function EditorContent() {
                     </div>
 
                     {slots.length > 1 && (
-                      <label className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#D2F159] text-[#111827] hover:bg-[#C3E544] text-xs font-bold cursor-pointer ps-sticky-btn">
+                      <label className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFB3D1] text-[#111827] hover:bg-[#FF9CC2] text-xs font-bold cursor-pointer ps-sticky-btn">
                         <ImagePlus className="w-4 h-4 shrink-0" />
                         <span>
                           {locale === "id"
@@ -1773,7 +1809,7 @@ function EditorContent() {
                   setIsExporting(false);
                 }
               }}
-              className="w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-xs font-bold disabled:opacity-50 ps-sticky-btn"
+              className="w-full min-h-[46px] inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold disabled:opacity-50 ps-sticky-btn"
             >
               <Download className="w-4 h-4" />
               <span>{locale === "id" ? (isExporting ? "Menyiapkan..." : "Save Hasil") : (isExporting ? "Preparing..." : "Save Result")}</span>
@@ -1840,7 +1876,7 @@ function EditorContent() {
       )}
 
       {savedNotice && (
-        <div className="fixed bottom-24 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#D2F159] text-[#111827] text-xs font-bold ps-sticky-btn">
+        <div className="fixed bottom-24 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#FFB3D1] text-[#111827] text-xs font-bold ps-sticky-btn">
           <Check className="w-4 h-4 shrink-0" />
           <span>
             {locale === "id" ? "Disimpan ke Galeri & Linimasa!" : "Saved to Gallery & Timeline!"}

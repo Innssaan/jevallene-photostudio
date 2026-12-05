@@ -130,7 +130,7 @@ export function PhotoboxTemplateModal({
                 }}
                 className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors ${
                   category === cat.id
-                    ? "bg-[#38D1BF] text-[#111827] font-bold"
+                    ? "bg-[#BCA7FF] text-[#111827] font-bold"
                     : "bg-brand-bg border border-brand-border text-brand-textMuted hover:text-brand-text"
                 }`}
               >

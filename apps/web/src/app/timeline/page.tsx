@@ -44,9 +44,9 @@ export default function TimelinePage() {
   const badgeColorForEvent = (type: LocalTimelineEntry["eventType"]) => {
     switch (type) {
       case "session":
-        return "bg-[#38D1BF]";
+        return "bg-[#BCA7FF]";
       case "downloaded":
-        return "bg-[#FFD166]";
+        return "bg-[#FFD3A8]";
       default:
         return "bg-[#FF9EB5]";
     }
@@ -131,7 +131,7 @@ export default function TimelinePage() {
               {/* Top Horizontal Line + Date Pill: --------- 17 November 2026 */}
               <div className="flex items-center gap-3">
                 <div className="h-[2px] flex-1 bg-brand-border rounded-full" />
-                <span className="px-3.5 py-1 rounded-full bg-[#D2F159] text-[#111827] text-xs font-bold shrink-0 ps-sticky-btn">
+                <span className="px-3.5 py-1 rounded-full bg-[#FFB3D1] text-[#111827] text-xs font-bold shrink-0 ps-sticky-btn">
                   {group.dateLabel}
                 </span>
               </div>

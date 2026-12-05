@@ -115,7 +115,7 @@ export function InstallAppButton({
             </div>
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFD166] border border-[#111827] text-[10px] font-extrabold text-[#111827] uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFD3A8] border border-[#111827] text-[10px] font-extrabold text-[#111827] uppercase tracking-wider">
                   <Smartphone className="w-3 h-3 shrink-0" />
                   <span>Web & .APK</span>
                 </span>
@@ -134,7 +134,7 @@ export function InstallAppButton({
             </div>
           </div>
 
-          <div className="shrink-0 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-[#D2F159] text-[#111827] text-xs font-extrabold border border-[#111827] shadow-sm group-hover:bg-[#C3E544] transition-colors self-start sm:self-center">
+          <div className="shrink-0 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-[#FFB3D1] text-[#111827] text-xs font-extrabold border border-[#111827] shadow-sm group-hover:bg-[#FF9CC2] transition-colors self-start sm:self-center">
             <Download className="w-4 h-4 shrink-0" />
             <span>{isId ? "Install Sekarang" : "Install Now"}</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -147,7 +147,7 @@ export function InstallAppButton({
             setWebFallbackNotice(null);
             setInstallModalOpen(true);
           }}
-          className="snap-start shrink-0 w-[90%] sm:w-full text-left rounded-2xl bg-[#FFD166] p-4 sm:p-5 flex items-center justify-between gap-3.5 min-h-[188px] ps-sticky-card ps-scratch-surface active:scale-[0.98] transition-transform"
+          className="snap-start shrink-0 w-[90%] sm:w-full text-left rounded-2xl bg-[#FFD3A8] p-4 sm:p-5 flex items-center justify-between gap-3.5 min-h-[188px] ps-sticky-card ps-scratch-surface active:scale-[0.98] transition-transform"
         >
           <div className="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
             <div className="space-y-1.5">
@@ -189,7 +189,7 @@ export function InstallAppButton({
               <span className="text-[8px] font-extrabold text-white tracking-wide">JEVALLENE</span>
             </div>
             <div className="w-full h-4 rounded-full bg-white/10 flex items-center justify-center">
-              <div className="w-3 h-3 rounded-full bg-[#D2F159]" />
+              <div className="w-3 h-3 rounded-full bg-[#FFB3D1]" />
             </div>
           </div>
         </button>
@@ -202,8 +202,8 @@ export function InstallAppButton({
           }}
           className={
             compact
-              ? "inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[#D2F159] text-[#111827] text-xs font-bold hover:bg-[#C3E544] ps-sticky-btn"
-              : "w-full inline-flex items-center justify-center gap-2 h-10 px-3 rounded-xl bg-[#D2F159] text-[#111827] text-xs font-bold hover:bg-[#C3E544] ps-sticky-btn"
+              ? "inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[#FFB3D1] text-[#111827] text-xs font-bold hover:bg-[#FF9CC2] ps-sticky-btn"
+              : "w-full inline-flex items-center justify-center gap-2 h-10 px-3 rounded-xl bg-[#FFB3D1] text-[#111827] text-xs font-bold hover:bg-[#FF9CC2] ps-sticky-btn"
           }
           title={isId ? "Install Aplikasi (Web / .APK)" : "Install App (Web / .APK)"}
         >
@@ -251,7 +251,7 @@ export function InstallAppButton({
               <button
                 type="button"
                 onClick={() => void handleInstallWeb()}
-                className="w-full text-left flex items-center gap-3 p-3.5 rounded-2xl bg-[#CBECE7] border border-[#111827] shadow-[2px_2px_0_#111827] hover:brightness-95 active:scale-[0.98] transition-all"
+                className="w-full text-left flex items-center gap-3 p-3.5 rounded-2xl bg-[#EAE3FF] border border-[#111827] shadow-[2px_2px_0_#111827] hover:brightness-95 active:scale-[0.98] transition-all"
               >
                 <div className="w-11 h-11 rounded-xl bg-white border border-[#111827] flex items-center justify-center shrink-0 text-[#111827]">
                   <Globe className="w-5 h-5" />
@@ -274,7 +274,7 @@ export function InstallAppButton({
                 href="/downloads/jevallene-photostudio.apk"
                 download="Jevallene-PhotoStudio.apk"
                 onClick={() => setInstallModalOpen(false)}
-                className="w-full text-left flex items-center gap-3 p-3.5 rounded-2xl bg-[#D2F159] border border-[#111827] shadow-[2px_2px_0_#111827] hover:brightness-95 active:scale-[0.98] transition-all"
+                className="w-full text-left flex items-center gap-3 p-3.5 rounded-2xl bg-[#FFB3D1] border border-[#111827] shadow-[2px_2px_0_#111827] hover:brightness-95 active:scale-[0.98] transition-all"
               >
                 <div className="w-11 h-11 rounded-xl bg-[#111827] flex items-center justify-center shrink-0 text-white">
                   <Download className="w-5 h-5" />
@@ -336,7 +336,7 @@ export function InstallAppButton({
 
             <ol className="space-y-2.5 text-xs text-brand-textMuted">
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#D2F159] text-[#111827] font-bold flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-[#FFB3D1] text-[#111827] font-bold flex items-center justify-center shrink-0">
                   1
                 </span>
                 <span>
@@ -354,7 +354,7 @@ export function InstallAppButton({
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#38D1BF] text-[#111827] font-bold flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-[#BCA7FF] text-[#111827] font-bold flex items-center justify-center shrink-0">
                   2
                 </span>
                 <span>

@@ -28,7 +28,7 @@ export function EditorSparkleIcon({ className = "w-6 h-6", accent }: IconProps) 
       />
       <path
         d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7L19 15z"
-        fill={accent ? "#D2F159" : "currentColor"}
+        fill={accent ? "#FFB3D1" : "currentColor"}
         fillOpacity={accent ? 1 : 0.25}
         className="origin-[19px_17.5px] transition-all duration-300 delay-75 opacity-85 group-hover:opacity-100 group-hover:scale-125 group-hover:-rotate-12"
       />
@@ -70,7 +70,7 @@ export function TemplatesStackIcon({ className = "w-6 h-6", accent }: IconProps)
         width="7.5"
         height="7.5"
         rx="1.5"
-        fill={accent ? "#D2F159" : "none"}
+        fill={accent ? "#FFB3D1" : "none"}
         fillOpacity={accent ? 0.95 : 0}
         className="tpl-box tpl-box-4"
       />
@@ -100,7 +100,7 @@ export function PhotoboothFlashIcon({ className = "w-6 h-6", accent }: IconProps
           cx="12"
           cy="13"
           r="3"
-          fill={accent ? "#FA7B38" : "none"}
+          fill={accent ? "#F0689B" : "none"}
           fillOpacity={accent ? 0.95 : 0}
         />
       </g>
@@ -164,13 +164,13 @@ export function GalleryFanIcon({ className = "w-6 h-6", accent }: IconProps) {
         width="13"
         height="13"
         rx="2"
-        fill={accent ? "#38D1BF" : "currentColor"}
+        fill={accent ? "#BCA7FF" : "currentColor"}
         fillOpacity={accent ? 0.9 : 0.14}
         className="origin-[10.5px_16px] transition-transform duration-300 ease-out group-hover:-rotate-12 group-hover:-translate-x-1"
       />
       <g className="origin-[13.5px_16px] transition-transform duration-300 ease-out group-hover:rotate-6 group-hover:translate-x-1">
         <rect x="7" y="6" width="13" height="13" rx="2" fill={accent ?? "var(--ps-surface)"} />
-        <circle cx="11" cy="10.5" r="1.2" fill={accent ? "#FA7B38" : "none"} />
+        <circle cx="11" cy="10.5" r="1.2" fill={accent ? "#F0689B" : "none"} />
         <path d="M20 15.5l-3.5-3.5-6 6" />
       </g>
     </svg>
@@ -210,7 +210,7 @@ export function TimelineClockIcon({ className = "w-6 h-6", accent }: IconProps) 
         y2="6.5"
         className="origin-[12px_12px] transition-transform duration-1000 ease-in-out group-hover:rotate-[360deg]"
       />
-      <circle cx="12" cy="12" r="1" fill={accent ? "#FA7B38" : "currentColor"} stroke="none" />
+      <circle cx="12" cy="12" r="1" fill={accent ? "#F0689B" : "currentColor"} stroke="none" />
     </svg>
   );
 }

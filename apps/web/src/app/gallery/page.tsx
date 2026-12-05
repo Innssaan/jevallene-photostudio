@@ -103,7 +103,7 @@ export default function GalleryPage() {
       {user && cloudRenders.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center gap-2">
-            <Cloud className="w-4 h-4 text-[#38D1BF]" />
+            <Cloud className="w-4 h-4 text-brand-accent" />
             <h2 className="text-[15px] font-bold text-brand-text">
               {locale === "id" ? "Tersimpan di Cloud" : "Saved in Cloud"}
             </h2>
@@ -141,7 +141,7 @@ export default function GalleryPage() {
                       return (
                         <Link
                           href={editHref}
-                          className="flex-1 inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-full bg-[#A0B0E8] text-[#111827] hover:bg-[#8FA2E3] text-xs font-bold ps-sticky-btn"
+                          className="flex-1 inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
                         >
                           <SlidersHorizontal className="w-3 h-3" />
                           <span>{t.gallery.openEditor}</span>
@@ -155,7 +155,7 @@ export default function GalleryPage() {
                       download={`${item.title}.png`}
                       aria-label={locale === "id" ? "Unduh" : "Download"}
                       title={locale === "id" ? "Unduh" : "Download"}
-                      className="p-1.5 rounded-lg bg-[#D2F159] text-[#111827] flex items-center justify-center ps-sticky-btn"
+                      className="p-1.5 rounded-lg bg-[#FFB3D1] text-[#111827] flex items-center justify-center ps-sticky-btn"
                     >
                       <Download className="w-3.5 h-3.5" />
                     </a>
@@ -181,7 +181,7 @@ export default function GalleryPage() {
           <p className="text-sm text-brand-textMuted max-w-md mx-auto">{t.gallery.empty}</p>
           <Link
             href="/photobox"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-xs font-bold ps-sticky-btn"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
           >
             <Camera className="w-4 h-4" />
             <span>{t.gallery.openPhotobox}</span>
@@ -220,7 +220,7 @@ export default function GalleryPage() {
                   <Link
                     href={`/editor?project=${encodeURIComponent(proj.id)}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="flex-1 inline-flex items-center justify-center gap-1 h-9 px-3 rounded-full bg-[#A0B0E8] text-[#111827] hover:bg-[#8FA2E3] text-xs font-bold ps-sticky-btn"
+                    className="flex-1 inline-flex items-center justify-center gap-1 h-9 px-3 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
                   >
                     <SlidersHorizontal className="w-3 h-3" />
                     <span>{t.gallery.openEditor}</span>
@@ -275,7 +275,7 @@ export default function GalleryPage() {
             <div className="space-y-2.5">
               <Link
                 href={`/editor?project=${encodeURIComponent(selected.id)}`}
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#A0B0E8] text-[#111827] hover:bg-[#8FA2E3] text-xs font-bold ps-sticky-btn"
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>{t.gallery.openEditor}</span>
@@ -284,7 +284,7 @@ export default function GalleryPage() {
                 <button
                   type="button"
                   onClick={() => void handleDownload(selected, "png")}
-                  className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#FFD166] text-[#111827] hover:bg-[#F7C348] text-xs font-bold ps-sticky-btn"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#FFD3A8] text-[#111827] hover:bg-[#FFC48A] text-xs font-bold ps-sticky-btn"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{t.gallery.downloadPng}</span>

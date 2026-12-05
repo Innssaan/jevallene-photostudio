@@ -72,7 +72,7 @@ export default function FavoritesPage() {
                   <div className="text-sm font-semibold">{title}</div>
                   <Link
                     href={`/photobox?template=${tpl.id}`}
-                    className="inline-flex items-center justify-center gap-1.5 w-full h-10 rounded-full bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-xs font-bold transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 w-full h-10 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold transition-colors"
                   >
                     <Camera className="w-3.5 h-3.5" strokeWidth={2.25} />
                     <span>{t.templates.useInPhotobox}</span>

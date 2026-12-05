@@ -227,7 +227,7 @@ export function PhotoCropModal({
               width: viewport.w,
               height: viewport.h,
             }}
-            className={`relative overflow-hidden rounded-xl border-2 border-[#D2F159] shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] touch-none ${
+            className={`relative overflow-hidden rounded-xl border-2 border-[#FFB3D1] shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] touch-none ${
               isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
           >
@@ -328,7 +328,7 @@ export function PhotoCropModal({
               type="button"
               onClick={handleApply}
               disabled={!imgSize}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#D2F159] text-[#111827] hover:bg-[#c5e646] text-xs font-bold disabled:opacity-50 ps-sticky-btn"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#FFB3D1] text-[#111827] hover:bg-[#c5e646] text-xs font-bold disabled:opacity-50 ps-sticky-btn"
             >
               <Check className="w-3.5 h-3.5" />
               <span>{locale === "id" ? "Masukkan Foto" : "Apply Photo"}</span>

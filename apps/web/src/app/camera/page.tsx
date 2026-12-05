@@ -42,7 +42,7 @@ const SUPPORTED_CAMERAS: SupportedCamera[] = [
     brand: "Insta360",
     category: "insta360",
     badge: "Direkomendasikan",
-    badgeColor: "bg-[#D2F159]",
+    badgeColor: "bg-[#FFB3D1]",
     connectionType: "USB-C UVC (Webcam Mode)",
     maxResolution: "4K / 1080p60",
     stepsId: [
@@ -98,7 +98,7 @@ const SUPPORTED_CAMERAS: SupportedCamera[] = [
     brand: "Insta360",
     category: "insta360",
     badge: "Plug & Play",
-    badgeColor: "bg-[#38D1BF]",
+    badgeColor: "bg-[#BCA7FF]",
     connectionType: "USB-C UVC Direct",
     maxResolution: "4K 30fps / 1080p60",
     stepsId: [
@@ -154,7 +154,7 @@ const SUPPORTED_CAMERAS: SupportedCamera[] = [
     brand: "Sony",
     category: "mirrorless",
     badge: "USB Streaming",
-    badgeColor: "bg-[#A0B0E8]",
+    badgeColor: "bg-[#BCA7FF]",
     connectionType: "USB-C UVC (USB Streaming)",
     maxResolution: "4K30 / 1080p60",
     stepsId: [
@@ -210,7 +210,7 @@ const SUPPORTED_CAMERAS: SupportedCamera[] = [
     brand: "Capture Card",
     category: "bridge",
     badge: "Universal",
-    badgeColor: "bg-[#FFD166]",
+    badgeColor: "bg-[#FFD3A8]",
     connectionType: "HDMI to USB-C/A Capture",
     maxResolution: "4K60 / 1080p60",
     stepsId: [
@@ -423,11 +423,11 @@ export default function ExternalCameraPage() {
   }, [brandFilter, query]);
 
   const filterTabs: { id: CameraBrandFilter; label: string; color: string }[] = [
-    { id: "all", label: isId ? "Semua Kamera" : "All Cameras", color: "bg-[#D2F159]" },
-    { id: "insta360", label: "Insta360", color: "bg-[#38D1BF]" },
+    { id: "all", label: isId ? "Semua Kamera" : "All Cameras", color: "bg-[#FFB3D1]" },
+    { id: "insta360", label: "Insta360", color: "bg-[#BCA7FF]" },
     { id: "action", label: isId ? "Action Cam" : "Action Cams", color: "bg-[#FF9EB5]" },
-    { id: "mirrorless", label: "Mirrorless & DSLR", color: "bg-[#A0B0E8]" },
-    { id: "bridge", label: "Capture Card & Virtual", color: "bg-[#FFD166]" },
+    { id: "mirrorless", label: "Mirrorless & DSLR", color: "bg-[#BCA7FF]" },
+    { id: "bridge", label: "Capture Card & Virtual", color: "bg-[#FFD3A8]" },
   ];
 
   const selectedIdx = devices.findIndex((d) => d.deviceId === selectedDeviceId);
@@ -461,7 +461,7 @@ export default function ExternalCameraPage() {
           type="button"
           onClick={() => void connectCamera(selectedDeviceId || undefined, resolution)}
           disabled={isScanning}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#D2F159] text-[#111827] hover:bg-[#C3E544] text-xs font-bold self-start ps-sticky-btn disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#FFB3D1] text-[#111827] hover:bg-[#FF9CC2] text-xs font-bold self-start ps-sticky-btn disabled:opacity-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isScanning ? "animate-spin" : ""}`} />
           <span>{isId ? "Scan & Hubungkan Kamera" : "Scan & Connect Camera"}</span>
@@ -481,7 +481,7 @@ export default function ExternalCameraPage() {
                 <button
                   type="button"
                   onClick={() => void connectCamera(undefined, resolution)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#38D1BF] text-[#111827] text-xs font-bold ps-sticky-btn"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#BCA7FF] text-[#111827] text-xs font-bold ps-sticky-btn"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>{isId ? "Coba Scan Lagi" : "Retry Scan"}</span>
@@ -498,7 +498,7 @@ export default function ExternalCameraPage() {
             )}
 
             {!cameraError && (
-              <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D2F159] text-[#111827] text-[11px] font-bold ps-sticky-btn">
+              <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFB3D1] text-[#111827] text-[11px] font-bold ps-sticky-btn">
                 <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
                 <span className="truncate max-w-[200px]">{selectedDeviceLabel}</span>
                 {activeTrackInfo && <span className="opacity-75">· {activeTrackInfo}</span>}
@@ -513,7 +513,7 @@ export default function ExternalCameraPage() {
                 onClick={() => setMirror((m) => !m)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold ps-sticky-btn ${
                   mirror
-                    ? "bg-[#38D1BF] text-[#111827]"
+                    ? "bg-[#BCA7FF] text-[#111827]"
                     : "bg-brand-surfaceMuted text-brand-textMuted"
                 }`}
               >
@@ -531,7 +531,7 @@ export default function ExternalCameraPage() {
                   }}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold ps-sticky-btn ${
                     resolution === res
-                      ? "bg-[#FFD166] text-[#111827]"
+                      ? "bg-[#FFD3A8] text-[#111827]"
                       : "bg-brand-surfaceMuted text-brand-textMuted"
                   }`}
                 >
@@ -547,7 +547,7 @@ export default function ExternalCameraPage() {
                     ? `/photobox?deviceId=${encodeURIComponent(selectedDeviceId)}`
                     : "/photobox"
                 }
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-xs font-bold ps-sticky-btn"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
               >
                 <Camera className="w-3.5 h-3.5" />
                 <span>{isId ? "Gunakan di Photobox" : "Use in Photobox"}</span>
@@ -556,7 +556,7 @@ export default function ExternalCameraPage() {
                 type="button"
                 disabled={Boolean(cameraError)}
                 onClick={handleCaptureToEditor}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#A0B0E8] text-[#111827] hover:bg-[#8FA2E3] text-xs font-bold ps-sticky-btn disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn disabled:opacity-45"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{isId ? "Jepret ke Editor" : "Snap to Editor"}</span>
@@ -569,7 +569,7 @@ export default function ExternalCameraPage() {
         <div className="lg:col-span-5 rounded-3xl bg-brand-surface p-5 space-y-4 nb-box">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#A0B0E8] text-[#111827] flex items-center justify-center ps-sticky-btn">
+              <div className="w-8 h-8 rounded-xl bg-[#BCA7FF] text-[#111827] flex items-center justify-center ps-sticky-btn">
                 <Usb className="w-4 h-4" />
               </div>
               <div>
@@ -612,7 +612,7 @@ export default function ExternalCameraPage() {
                     }}
                     className={`w-full text-left px-3.5 py-3 rounded-2xl flex items-center justify-between gap-2.5 ps-sticky-btn ${
                       isSelected
-                        ? "bg-[#D2F159] text-[#111827]"
+                        ? "bg-[#FFB3D1] text-[#111827]"
                         : "bg-brand-surfaceMuted text-brand-text hover:bg-brand-bg"
                     }`}
                   >
@@ -643,7 +643,7 @@ export default function ExternalCameraPage() {
           )}
 
           {/* Quick Insta360 Ace Pro 2 Tip */}
-          <div className="rounded-2xl bg-[#CBECE7] text-[#111827] p-3.5 border border-[#111827] space-y-1">
+          <div className="rounded-2xl bg-[#EAE3FF] text-[#111827] p-3.5 border border-[#111827] space-y-1">
             <div className="text-xs font-extrabold flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               <span>
@@ -680,7 +680,7 @@ export default function ExternalCameraPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={isId ? "Cari kamera (mis. Ace Pro 2)..." : "Search camera (e.g. Ace Pro 2)..."}
-              className="w-full pl-9 pr-4 py-2 rounded-full bg-brand-surface border border-brand-border text-xs text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#38D1BF]"
+              className="w-full pl-9 pr-4 py-2 rounded-full bg-brand-surface border border-brand-border text-xs text-brand-text placeholder:text-brand-textMuted focus:outline-none focus:border-[#BCA7FF]"
             />
           </div>
         </div>
@@ -728,7 +728,7 @@ export default function ExternalCameraPage() {
                     {cam.badge && (
                       <span
                         className={`shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#111827] ps-sticky-btn ${
-                          cam.badgeColor || "bg-[#D2F159]"
+                          cam.badgeColor || "bg-[#FFB3D1]"
                         }`}
                       >
                         {cam.badge}
@@ -761,7 +761,7 @@ export default function ExternalCameraPage() {
                       window.scrollTo({ top: 0, behavior: "smooth" });
                       void connectCamera(selectedDeviceId || undefined, resolution);
                     }}
-                    className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-xs font-bold ps-sticky-btn"
+                    className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
                   >
                     <PlugZap className="w-3.5 h-3.5" />
                     <span>{isId ? "Hubungkan Kamera Ini" : "Connect This Camera"}</span>

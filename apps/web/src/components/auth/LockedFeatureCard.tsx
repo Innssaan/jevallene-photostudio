@@ -16,7 +16,7 @@ export function LockedFeatureCard({ title, description }: LockedFeatureCardProps
 
   return (
     <div className="rounded-3xl bg-brand-surface p-8 sm:p-10 text-center space-y-4 nb-box max-w-xl mx-auto my-4">
-      <div className="w-14 h-14 rounded-2xl bg-[#FFD166] text-[#111827] flex items-center justify-center mx-auto ps-sticky-tile ps-scratch-surface">
+      <div className="w-14 h-14 rounded-2xl bg-[#FFD3A8] text-[#111827] flex items-center justify-center mx-auto ps-sticky-tile ps-scratch-surface">
         <Lock className="w-6 h-6" strokeWidth={2.3} />
       </div>
 
@@ -41,7 +41,7 @@ export function LockedFeatureCard({ title, description }: LockedFeatureCardProps
         <button
           type="button"
           onClick={() => openAuthModal()}
-          className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-[#38D1BF] text-[#111827] hover:bg-[#2AC3B1] text-xs font-bold ps-sticky-btn"
+          className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-[#BCA7FF] text-[#111827] hover:bg-[#A98FFF] text-xs font-bold ps-sticky-btn"
         >
           <User className="w-4 h-4" strokeWidth={2.25} />
           <span>{isId ? "Login / Sign Up Sekarang" : "Login / Sign Up Now"}</span>

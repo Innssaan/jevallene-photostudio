@@ -72,17 +72,17 @@ export function CloudUsageBar({ compact = false }: CloudUsageBarProps) {
   }
 
   const barColor =
-    usage.percentage >= 90 ? "#FA7B38" : usage.percentage >= 70 ? "#FFD166" : "#38D1BF";
+    usage.percentage >= 90 ? "#F0689B" : usage.percentage >= 70 ? "#FFD3A8" : "#BCA7FF";
 
   return (
     <div
-      className={`rounded-2xl bg-[#CBECE7]/55 nb-box ps-scratch-surface ${
+      className={`rounded-2xl bg-[#EAE3FF]/55 nb-box ps-scratch-surface ${
         compact ? "px-3.5 py-2.5 space-y-1.5" : "p-4 space-y-2.5"
       }`}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-[#38D1BF] text-[#111827] flex items-center justify-center shrink-0 ps-sticky-tile">
+          <div className="w-7 h-7 rounded-lg bg-[#BCA7FF] text-[#111827] flex items-center justify-center shrink-0 ps-sticky-tile">
             <Cloud className="w-3.5 h-3.5" />
           </div>
           <div className="min-w-0">
@@ -95,7 +95,7 @@ export function CloudUsageBar({ compact = false }: CloudUsageBarProps) {
           <span className="text-[11px] font-semibold text-[#334155]">
             {formatCloudBytes(usage.usedBytes)} / {formatCloudBytes(usage.quotaBytes)}
           </span>
-          <span className="px-2 py-0.5 rounded-full bg-[#D2F159] border border-[#111827] text-[#111827] text-[11px] font-extrabold">
+          <span className="px-2 py-0.5 rounded-full bg-[#FFB3D1] border border-[#111827] text-[#111827] text-[11px] font-extrabold">
             {usage.percentage}% {locale === "id" ? "terpakai" : "used"}
           </span>
         </div>

@@ -71,7 +71,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { href: "/templates", label: t.nav.templates, icon: TemplatesStackIcon, tileBg: "var(--ps-tile-templates)", isCustom: true, requiresAuth: false },
     { href: "/editor", label: t.nav.editor, icon: EditorSparkleIcon, tileBg: "var(--ps-tile-editor)", isCustom: true, requiresAuth: false },
     { href: "/photobox", label: t.nav.photobox, icon: PhotoboothFlashIcon, tileBg: "var(--ps-tile-photobooth)", isCustom: true, requiresAuth: false },
-    { href: "/camera", label: locale === "id" ? "Kamera Eksternal" : "External Camera", icon: Camera, tileBg: "#FFD166", isCustom: false, requiresAuth: false },
+    { href: "/camera", label: locale === "id" ? "Kamera Eksternal" : "External Camera", icon: Camera, tileBg: "#FFD3A8", isCustom: false, requiresAuth: false },
     { href: "/editor?import=1", label: t.home.importPhoto, icon: Insta360LensIcon, tileBg: "var(--ps-tile-insta360)", isCustom: true, requiresAuth: false },
     { href: "/gallery", label: t.nav.gallery, icon: GalleryFanIcon, tileBg: "var(--ps-tile-gallery)", isCustom: true, requiresAuth: true },
     { href: "/timeline", label: t.nav.timeline, icon: TimelineClockIcon, tileBg: "var(--ps-tile-timeline)", isCustom: true, requiresAuth: true },
@@ -434,7 +434,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={() => setLocale(locale === "id" ? "en" : "id")}
-                    className="h-9 px-2.5 sm:px-3.5 rounded-full bg-[#FFD166] text-xs font-bold text-[#111827] hover:bg-[#F7C348] ps-sticky-btn"
+                    className="h-9 px-2.5 sm:px-3.5 rounded-full bg-[#FFD3A8] text-xs font-bold text-[#111827] hover:bg-[#FFC48A] ps-sticky-btn"
                   >
                     {locale.toUpperCase()}
                   </button>
@@ -443,7 +443,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     onClick={toggleTheme}
                     aria-label="Toggle color theme"
                     aria-pressed={theme === "dark"}
-                    className="group w-9 h-9 rounded-full bg-[#A0B0E8] flex items-center justify-center text-[#111827] hover:bg-[#8FA2E3] ps-sticky-btn"
+                    className="group w-9 h-9 rounded-full bg-[#BCA7FF] flex items-center justify-center text-[#111827] hover:bg-[#A98FFF] ps-sticky-btn"
                   >
                     {theme === "dark" ? (
                       <Sun className="w-4 h-4 transition-transform duration-500 group-hover:rotate-90" strokeWidth={2.25} />
@@ -465,7 +465,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   }}
                   title={user ? user.name || user.email || "Profile" : locale === "id" ? "Masuk / Daftar" : "Sign In / Sign Up"}
                   aria-label={user ? "Account menu" : "Login / Sign Up"}
-                  className={`rounded-full bg-[#38D1BF] flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#111827] overflow-hidden ps-sticky-btn ${
+                  className={`rounded-full bg-[#BCA7FF] flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#111827] overflow-hidden ps-sticky-btn ${
                     isNativeApp ? "h-8" : "h-9"
                   } ${user ? "pl-1 pr-2.5 sm:pr-3.5" : "px-2.5 sm:px-3.5 whitespace-nowrap"}`}
                 >
