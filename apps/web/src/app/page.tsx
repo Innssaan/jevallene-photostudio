@@ -18,6 +18,8 @@ import { TemplateCanvasPreview } from "@/components/templates/TemplateCanvasPrev
 import { InstallAppButton } from "@/components/layout/InstallAppButton";
 import { openAuthModal, useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
+import { useEarlyAccess } from "@/lib/early-access";
+import { EarlyAccessCodeForm } from "@/components/templates/EarlyAccessCodeForm";
 import { useIsNativeApp } from "@/lib/native-app";
 import { getLocalProjects, type LocalProject } from "@/lib/local-store";
 import { getSampleSlotImages } from "@/lib/sample-photos";
@@ -44,6 +46,7 @@ function formatDoomsdayCountdown(nowMs: number | null, locale: string): string {
 export default function HomePage() {
   const { locale, t } = useI18n();
   const { user, localProfile } = useAuth();
+  const earlyAccess = useEarlyAccess();
   const router = useRouter();
   const isNativeApp = useIsNativeApp();
   const [recentProjects, setRecentProjects] = useState<LocalProject[]>([]);
@@ -73,15 +76,15 @@ export default function HomePage() {
   }, []);
 
   const featuredTemplates = useMemo(
-    () => BUILTIN_TEMPLATES.filter((tpl) => tpl.is_featured && !isTemplateLocked(tpl, undefined, user?.email)).slice(0, 4),
-    [user?.email]
+    () => BUILTIN_TEMPLATES.filter((tpl) => tpl.is_featured && !isTemplateLocked(tpl, undefined, user?.email, earlyAccess)).slice(0, 4),
+    [user?.email, earlyAccess]
   );
   const photoboxTemplates = useMemo(
     () =>
       BUILTIN_TEMPLATES.filter(
-        (tpl) => !isTemplateLocked(tpl, undefined, user?.email) && (tpl.category === "photobox" || Boolean(tpl.document.canvas.overlayImage))
+        (tpl) => !isTemplateLocked(tpl, undefined, user?.email, earlyAccess) && (tpl.category === "photobox" || Boolean(tpl.document.canvas.overlayImage))
       ).slice(0, 4),
-    [user?.email]
+    [user?.email, earlyAccess]
   );
   const doomsdayTemplates = useMemo(
     () => BUILTIN_TEMPLATES.filter((tpl) => tpl.id.startsWith("doom-")),
@@ -403,7 +406,7 @@ export default function HomePage() {
           </div>
           <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1.5">
             {doomsdayTemplates.slice(0, 6).map((tpl) => {
-              const locked = isTemplateLocked(tpl, undefined, user?.email);
+              const locked = isTemplateLocked(tpl, undefined, user?.email, earlyAccess);
               return (
                 <Link
                   key={tpl.id}
@@ -1235,10 +1238,12 @@ export default function HomePage() {
             </Link>
           </div>
 
+          <EarlyAccessCodeForm />
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {doomsdayTemplates.map((tpl) => {
               const title = locale === "id" ? tpl.title_id : tpl.title_en;
-              const locked = isTemplateLocked(tpl, undefined, user?.email);
+              const locked = isTemplateLocked(tpl, undefined, user?.email, earlyAccess);
               const shotCount = getSlotCount(tpl.document);
 
               return locked ? (

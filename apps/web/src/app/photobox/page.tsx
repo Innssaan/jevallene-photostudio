@@ -43,6 +43,7 @@ import { adaptTemplateToGridSize } from "@/lib/template-grid-adapter";
 import { FILTER_PRESETS, getFilterCss } from "@/lib/filters";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
+import { useEarlyAccess } from "@/lib/early-access";
 import { addLocalTimelineEntry, saveLocalProject } from "@/lib/local-store";
 import { generateAnimatedStripGif } from "@/lib/animated-strip";
 import { exportTemplateToDataUrl, type CameraEffects } from "@/lib/template-renderer";
@@ -71,6 +72,7 @@ function playShutterSound() {
 function PhotoboxStudioContent() {
   const { locale, t } = useI18n();
   const { user } = useAuth();
+  const earlyAccess = useEarlyAccess();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -120,7 +122,7 @@ function PhotoboxStudioContent() {
   useEffect(() => {
     const param = searchParams.get("template");
     const preset = param ? getBuiltinTemplateById(param) : undefined;
-    if (param && preset && !isTemplateLocked(preset, undefined, user?.email)) {
+    if (param && preset && !isTemplateLocked(preset, undefined, user?.email, earlyAccess)) {
       setSelectedTemplateId(param);
       setCustomGridShots(null);
     }
@@ -128,7 +130,7 @@ function PhotoboxStudioContent() {
     if (devParam) {
       setSelectedDeviceId(devParam);
     }
-  }, [searchParams, user?.email]);
+  }, [searchParams, user?.email, earlyAccess]);
 
   const handleSelectTemplate = useCallback((tplId: string) => {
     setSelectedTemplateId(tplId);

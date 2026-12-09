@@ -5,6 +5,7 @@ import {
   MANDATORY_WATERMARK_BRAND,
   createDynamicPhotoboxTemplate,
   enforceMandatoryWatermark,
+  isTemplateLocked,
   validateTemplateDocument,
 } from "../dist/index.js";
 
@@ -85,4 +86,13 @@ test("createDynamicPhotoboxTemplate generates valid 2-8 shot templates", () => {
     assert.equal(doc.slots.length, count);
     assert.equal(doc.watermark.brand, MANDATORY_WATERMARK_BRAND);
   }
+});
+
+test("early-access code skips the unlock date but not lock_after", () => {
+  const before = Date.parse("2026-12-10T00:00:00+07:00");
+  const preset = { unlock_at: "2026-12-16T00:00:00+07:00" };
+  assert.equal(isTemplateLocked(preset, before), true);
+  assert.equal(isTemplateLocked(preset, before, null, true), false);
+  const expired = { lock_after: "2026-12-01T00:00:00+07:00" };
+  assert.equal(isTemplateLocked(expired, before, null, true), true);
 });

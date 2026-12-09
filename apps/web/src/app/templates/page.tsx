@@ -27,6 +27,8 @@ import { TemplateCanvasPreview } from "@/components/templates/TemplateCanvasPrev
 import { FILTER_PRESETS } from "@/lib/filters";
 import { openAuthModal, useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
+import { useEarlyAccess } from "@/lib/early-access";
+import { EarlyAccessCodeForm } from "@/components/templates/EarlyAccessCodeForm";
 import {
   addLocalTimelineEntry,
   getFavoriteTemplateIds,
@@ -53,6 +55,7 @@ const CATEGORIES: { id: CategoryFilter; label: string }[] = [
 function TemplatesLibraryContent() {
   const { locale, t } = useI18n();
   const { user } = useAuth();
+  const earlyAccess = useEarlyAccess();
   const searchParams = useSearchParams();
 
   const [query, setQuery] = useState("");
@@ -98,7 +101,7 @@ function TemplatesLibraryContent() {
   }, [searchParams]);
 
   const openTemplateModal = (tpl: TemplatePreset) => {
-    if (isTemplateLocked(tpl, nowMs, user?.email)) return;
+    if (isTemplateLocked(tpl, nowMs, user?.email, earlyAccess)) return;
     setSelectedTemplate(tpl);
     setShowSamplePhotos(true);
     setPreviewFilter(undefined);
@@ -129,7 +132,7 @@ function TemplatesLibraryContent() {
     });
 
     return [...list].sort((a, b) => {
-      const lockDiff = Number(isTemplateLocked(a, nowMs, user?.email)) - Number(isTemplateLocked(b, nowMs, user?.email));
+      const lockDiff = Number(isTemplateLocked(a, nowMs, user?.email, earlyAccess)) - Number(isTemplateLocked(b, nowMs, user?.email, earlyAccess));
       if (lockDiff !== 0) return lockDiff;
       if (sortBy === "popular") return b.popularity_score - a.popularity_score;
       const newDiff = Number(isTemplateNew(b, nowMs)) - Number(isTemplateNew(a, nowMs));
@@ -142,7 +145,7 @@ function TemplatesLibraryContent() {
         b.popularity_score - a.popularity_score
       );
     });
-  }, [category, deferredQuery, sortBy, locale, nowMs, user?.email]);
+  }, [category, deferredQuery, sortBy, locale, nowMs, user?.email, earlyAccess]);
 
   useEffect(() => {
     setVisibleLimit(24);
@@ -255,6 +258,8 @@ function TemplatesLibraryContent() {
         </div>
       </div>
 
+      {category === "doomsday" && <EarlyAccessCodeForm />}
+
       {/* Grid */}
       {filteredTemplates.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-brand-border bg-brand-surface/50 p-12 text-center text-sm text-brand-textMuted">
@@ -267,7 +272,7 @@ function TemplatesLibraryContent() {
             const isFav = favorites.includes(tpl.id);
             const title = locale === "id" ? tpl.title_id : tpl.title_en;
             const shotCount = getSlotCount(tpl.document);
-            const locked = isTemplateLocked(tpl, nowMs, user?.email);
+            const locked = isTemplateLocked(tpl, nowMs, user?.email, earlyAccess);
             const unlockLabel = getTemplateUnlockLabel(tpl, locale);
 
             return (

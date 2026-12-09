@@ -11,6 +11,7 @@ import {
 } from "@photostudio/shared-types";
 import { TemplateCanvasPreview } from "@/components/templates/TemplateCanvasPreview";
 import { useAuth } from "@/lib/auth";
+import { useEarlyAccess } from "@/lib/early-access";
 
 interface PhotoboxTemplateModalProps {
   open: boolean;
@@ -41,6 +42,7 @@ export function PhotoboxTemplateModal({
   onClose,
 }: PhotoboxTemplateModalProps) {
   const { user } = useAuth();
+  const earlyAccess = useEarlyAccess();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | TemplateCategory>(defaultCategory);
   const [visibleLimit, setVisibleLimit] = useState(24);
@@ -150,7 +152,7 @@ export function PhotoboxTemplateModal({
               const title = locale === "id" ? tpl.title_id : tpl.title_en;
               const shots = getSlotCount(tpl.document);
               const isSelected = tpl.id === selectedTemplateId;
-              const locked = isTemplateLocked(tpl, undefined, user?.email);
+              const locked = isTemplateLocked(tpl, undefined, user?.email, earlyAccess);
               const unlockLabel = getTemplateUnlockLabel(tpl, locale);
               return (
                 <button

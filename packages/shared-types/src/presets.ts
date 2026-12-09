@@ -55,7 +55,9 @@ export const DEFAULT_OWNER_BYPASS_EMAILS = ["rifkitv21@gmail.com"] as const;
 export function isTemplateLocked(
   preset: Pick<TemplatePreset, "unlock_at" | "lock_after" | "owner_bypass_emails">,
   nowMs: number = Date.now(),
-  userEmail?: string | null
+  userEmail?: string | null,
+  /** Redeemed early-access code: skips the `unlock_at` wait, but not `lock_after`. */
+  earlyAccess = false
 ): boolean {
   const normalizedEmail = userEmail?.trim().toLowerCase();
   if (normalizedEmail) {
@@ -64,7 +66,7 @@ export function isTemplateLocked(
       return false;
     }
   }
-  if (preset.unlock_at) {
+  if (preset.unlock_at && !earlyAccess) {
     const unlockMs = Date.parse(preset.unlock_at);
     if (Number.isFinite(unlockMs) && nowMs < unlockMs) return true;
   }
